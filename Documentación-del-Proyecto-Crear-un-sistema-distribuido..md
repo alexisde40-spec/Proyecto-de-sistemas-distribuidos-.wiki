@@ -1133,6 +1133,9 @@ Chaos Engineering | galera1 + galera2 | Terminado | Terminado
   ```
 * **Resultado Esperado:** El clúster absorbe la combinación de fallos sin colapsar.
 
+<img width="1097" height="609" alt="image" src="https://github.com/user-attachments/assets/1bfe257a-b078-4447-8237-242fda078a70" />
+
+
 ### Prueba 29: Reboot en Frío y Secuencia de Arranque
 * **Propósito:** Validar que el clúster se levanta correctamente tras un apagado completo.
 * **Comandos:**
