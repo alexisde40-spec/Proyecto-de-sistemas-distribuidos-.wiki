@@ -1,3 +1,4 @@
+
 # Sistema Distribuido de Alta Disponibilidad y Resiliencia
 
 ## 1. Introducción
@@ -91,23 +92,33 @@ Entre las tareas realizadas se encuentran:
 
 Para clonar el repositorio utilizamos:
 
-    git clone https://github.com/tuxtter/distributedsystems.git
+```bash
+git clone https://github.com/tuxtter/distributedsystems.git
+```
 
 Después accedimos a la carpeta:
 
-    cd distributedsystems
+```bash
+cd distributedsystems
+```
 
 Para abrir el proyecto en Visual Studio Code:
 
-    code .
+```bash
+code .
+```
 
 Para revisar los contenedores activos:
 
-    docker ps --format "table {{.Names}}\t{{.Status}}"
+```bash
+docker ps --format "table {{.Names}}\t{{.Status}}"
+```
 
 Para detener un contenedor durante las pruebas:
 
-    docker stop NOMBRE_DEL_CONTENEDOR
+```bash
+docker stop NOMBRE_DEL_CONTENEDOR
+```
 
 ### 2.4 Git y GitHub
 
@@ -150,17 +161,23 @@ Antes de modificar la arquitectura, preparamos el entorno de trabajo y revisamos
 
 Primero descargamos el proyecto proporcionado por el profesor desde GitHub:
 
-    git clone https://github.com/tuxtter/distributedsystems.git
+```bash
+git clone https://github.com/tuxtter/distributedsystems.git
+```
 
 Después ingresamos a la carpeta del repositorio:
 
-    cd distributedsystems
+```bash
+cd distributedsystems
+```
 
 ### 3.2 Apertura del proyecto
 
 Abrimos la carpeta del proyecto en Visual Studio Code:
 
-    code .
+```bash
+code .
+```
 
 Desde el explorador de archivos revisamos los directorios principales y localizamos los archivos relacionados con Docker, MongoDB, Redis, ProxySQL y la aplicación.
 
@@ -192,13 +209,17 @@ El archivo de orquestación que aparece en nuestro repositorio es `docker-compos
 
 Para iniciar los servicios utilizamos:
 
-    docker compose up -d
+```bash
+docker compose up -d
+```
 
 El parámetro `-d` permite ejecutar los contenedores en segundo plano.
 
 Después comprobamos el estado de los servicios mediante:
 
-    docker ps --format "table {{.Names}}\t{{.Status}}"
+```bash
+docker ps --format "table {{.Names}}\t{{.Status}}"
+```
 
 Esta comprobación permitió revisar qué contenedores estaban activos antes de comenzar las modificaciones.
 
@@ -607,15 +628,21 @@ Una vez realizadas las modificaciones, se debe ejecutar la infraestructura utili
 
 Para iniciar los servicios:
 
-    docker compose up -d
+```bash
+docker compose up -d
+```
 
 Para comprobar los contenedores:
 
-    docker ps --format "table {{.Names}}\t{{.Status}}"
+```bash
+docker ps --format "table {{.Names}}\t{{.Status}}"
+```
 
 Si se necesita consultar los registros de un servicio específico:
 
-    docker logs NOMBRE_DEL_CONTENEDOR
+```bash
+docker logs NOMBRE_DEL_CONTENEDOR
+```
 
 Estos comandos permiten revisar el estado de la infraestructura y detectar posibles problemas de inicio.
 
@@ -665,7 +692,9 @@ Comprobar si el Replica Set mantiene un primario disponible y si la aplicación 
 
 **Comando**
 
-    docker stop NOMBRE_REAL_DEL_CONTENEDOR_MONGODB1
+```bash
+docker stop NOMBRE_REAL_DEL_CONTENEDOR_MONGODB1
+```
 
 **Comprobaciones**
 
@@ -691,8 +720,10 @@ Comprobar el comportamiento del Replica Set cuando pierde la mayoría de sus mie
 
 **Comandos**
 
-    docker stop NOMBRE_REAL_DEL_CONTENEDOR_MONGODB1
-    docker stop NOMBRE_REAL_DEL_CONTENEDOR_MONGODB2
+```bash
+docker stop NOMBRE_REAL_DEL_CONTENEDOR_MONGODB1
+docker stop NOMBRE_REAL_DEL_CONTENEDOR_MONGODB2
+```
 
 **Consideración técnica**
 
@@ -712,7 +743,9 @@ Se detendrá la instancia principal de Redis.
 
 **Comando**
 
-    docker stop NOMBRE_REAL_DEL_CONTENEDOR_REDIS_MASTER
+```bash
+docker stop NOMBRE_REAL_DEL_CONTENEDOR_REDIS_MASTER
+```
 
 **Objetivo**
 
@@ -738,7 +771,9 @@ Se detendrá uno de los nodos de GaleraDB.
 
 **Comando**
 
-    docker stop NOMBRE_REAL_DEL_CONTENEDOR_GALERA1
+```bash
+docker stop NOMBRE_REAL_DEL_CONTENEDOR_GALERA1
+```
 
 **Objetivo**
 
@@ -768,7 +803,9 @@ Comprobar si el balanceador dirige las peticiones a los servidores restantes.
 
 **Comando**
 
-    docker stop NOMBRE_REAL_DEL_CONTENEDOR_WEB1
+```bash
+docker stop NOMBRE_REAL_DEL_CONTENEDOR_WEB1
+```
 
 **Comprobaciones**
 
@@ -793,7 +830,9 @@ Comprobar si las otras instancias continúan atendiendo las solicitudes.
 
 **Comando**
 
-    docker stop NOMBRE_REAL_DEL_CONTENEDOR_APP1
+```bash
+docker stop NOMBRE_REAL_DEL_CONTENEDOR_APP1
+```
 
 **Comprobaciones**
 
@@ -819,8 +858,10 @@ Observar cómo responde la infraestructura ante la pérdida simultánea de vario
 
 **Comandos**
 
-    docker stop NOMBRE_REAL_DEL_CONTENEDOR_GALERA1
-    docker stop NOMBRE_REAL_DEL_CONTENEDOR_GALERA2
+```bash
+docker stop NOMBRE_REAL_DEL_CONTENEDOR_GALERA1
+docker stop NOMBRE_REAL_DEL_CONTENEDOR_GALERA2
+```
 
 **Consideración técnica**
 
@@ -862,11 +903,15 @@ Antes de comenzar, se comprobará que ambos equipos puedan comunicarse mediante 
 
 Desde PowerShell, en la PC A, se puede habilitar la respuesta a solicitudes ICMPv4 mediante una regla de firewall ejecutada con permisos de administrador:
 
-    New-NetFirewallRule -Name "Allow_Ping" -DisplayName "Permitir Ping" -Protocol ICMPv4 -IcmpType 8 -Action Allow
+```powershell
+New-NetFirewallRule -Name "Allow_Ping" -DisplayName "Permitir Ping" -Protocol ICMPv4 -IcmpType 8 -Action Allow
+```
 
 Después, desde la PC B, se comprobará la conectividad:
 
-    ping DIRECCION_IP_PC_A
+```powershell
+ping DIRECCION_IP_PC_A
+```
 
 ### 17.4 Generación de solicitudes
 
@@ -874,13 +919,15 @@ Desde PowerShell, en la PC B, se pueden generar múltiples solicitudes hacia la 
 
 El siguiente ejemplo utiliza una dirección IP de referencia que debe sustituirse por la dirección real del equipo servidor:
 
-    1..50 | ForEach-Object {
-        Start-Job -ScriptBlock {
-            1..20 | ForEach-Object {
-                Invoke-WebRequest -Uri "http://DIRECCION_IP_PC_A/" -UseBasicParsing
-            }
+```powershell
+1..50 | ForEach-Object {
+    Start-Job -ScriptBlock {
+        1..20 | ForEach-Object {
+            Invoke-WebRequest -Uri "http://DIRECCION_IP_PC_A/" -UseBasicParsing
         }
     }
+}
+```
 
 Este ejemplo genera trabajos en paralelo para realizar múltiples solicitudes HTTP.
 
