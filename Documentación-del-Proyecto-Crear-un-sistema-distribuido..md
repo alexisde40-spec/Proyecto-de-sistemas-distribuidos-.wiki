@@ -524,7 +524,9 @@ docker stop mongodb2
 <p>También se comprobará el comportamiento de la aplicación y de la página web.</p>
 <h3>Evidencia</h3>
 <blockquote>
-<p><strong>Pendiente: colocar aquí las capturas de la prueba.</strong></p>
+<p><strong>
+<img width="1410" height="601" alt="Captura de pantalla 2026-10-25 232728" src="https://github.com/user-attachments/assets/f7ca41f6-b7dc-43e7-b396-417466d196aa" />
+</strong></p>
 </blockquote>
 <hr>
 <h1>20. Prueba de Redis</h1>
