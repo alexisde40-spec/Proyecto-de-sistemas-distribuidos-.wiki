@@ -642,7 +642,9 @@ web3
 <p>La página debería continuar disponible mientras existan otros servidores web funcionando.</p>
 <h3>Evidencia</h3>
 <blockquote>
-<p><strong>Pendiente: colocar aquí la captura de la página funcionando.</strong></p>
+<p><strong>
+<img width="1707" height="433" alt="Captura de pantalla 2026-10-25 225622" src="https://github.com/user-attachments/assets/e1cdb29d-1496-4dd3-b3e9-6e24ec32fe09" />
+</strong></p>
 </blockquote>
 <blockquote>
 <p><strong>Pendiente: colocar aquí la captura de Nagios mostrando el nodo detenido.</strong></p>
