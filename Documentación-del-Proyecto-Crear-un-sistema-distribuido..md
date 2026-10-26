@@ -666,7 +666,9 @@ app3
 <p><strong>Pendiente: colocar aquí la captura de Nagios.</strong></p>
 </blockquote>
 <blockquote>
-<p><strong>Pendiente: colocar aquí la evidencia de las respuestas HTTP.</strong></p>
+<p><strong>
+<img width="1826" height="587" alt="Captura de pantalla 2026-10-25 225830" src="https://github.com/user-attachments/assets/42dc77e2-06a8-45f5-902f-dc1375950a1d" />
+</strong></p>
 </blockquote>
 <hr>
 <h1>27. Prueba de caída de GaleraDB</h1>
