@@ -709,7 +709,9 @@ galera2
 </ul>
 <h3>Evidencia</h3>
 <blockquote>
-<p><strong>Pendiente: colocar aquí las capturas de la prueba de Chaos Engineering.</strong></p>
+<p><strong>
+<img width="1867" height="691" alt="Captura de pantalla 2026-10-25 230159" src="https://github.com/user-attachments/assets/3ede5dc2-7fe9-41e4-b885-4e24e4cda42a" />
+</strong></p>
 </blockquote>
 <hr>
 <h1>29. Resultados de las pruebas</h1>
