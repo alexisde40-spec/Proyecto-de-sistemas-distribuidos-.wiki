@@ -683,7 +683,9 @@ galera3
 <p>ProxySQL debería detectar la disponibilidad de los nodos restantes y continuar enviando las consultas hacia los servidores disponibles.</p>
 <h3>Evidencia</h3>
 <blockquote>
-<p><strong>Pendiente: colocar aquí la captura de la prueba.</strong></p>
+<p><strong>
+<img width="1871" height="775" alt="Captura de pantalla 2026-10-25 230042" src="https://github.com/user-attachments/assets/a29852a5-a210-4076-8ef9-a085df235e62" />
+</strong></p>
 </blockquote>
 <hr>
 <h1>28. Prueba de Chaos Engineering</h1>
