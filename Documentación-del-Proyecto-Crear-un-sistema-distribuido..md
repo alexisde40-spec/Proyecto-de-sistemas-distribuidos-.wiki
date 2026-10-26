@@ -456,7 +456,7 @@ GaleraDB | Pool de conexiones | Controlar las conexiones
 <h1>16. Diagrama de la arquitectura</h1>
 <p>En esta sección se colocará el diagrama final de la arquitectura realizado para el proyecto.</p>
 <blockquote>
-<p><strong>Pendiente: colocar aquí el diagrama de arquitectura.</strong></p>
+<img width="3660" height="8192" alt="Diagrama" src="https://github.com/user-attachments/assets/e29a04e9-8fa7-4799-83cb-f67e2fa8b0f3" />
 </blockquote>
 <p>El diagrama deberá mostrar:</p>
 <ul>
