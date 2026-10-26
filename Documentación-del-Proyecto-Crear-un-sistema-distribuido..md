@@ -1,25 +1,971 @@
-<html>
-<body>
-<!--StartFragment--><html><head></head><body><h1 style="font-family: &quot;Google Sans&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important; margin-left: 0px !important; margin-right: 0px !important;"><span class="selected" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important; margin-left: 0px !important; margin-right: 0px !important; background-color: transparent !important;">Sistema Distribuido de Alta Disponibilidad y Resiliencia</span></h1><h2 style="font-family: &quot;Google Sans&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important; margin-left: 0px !important; margin-right: 0px !important;"><span class="selected" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important; margin-left: 0px !important; margin-right: 0px !important; background-color: transparent !important;">1. Introducción</span></h2><p style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important; margin-left: 0px !important; margin-right: 0px !important;"><span class="selected" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important; margin-left: 0px !important; margin-right: 0px !important; background-color: transparent !important;">En este proyecto se trabajó con una arquitectura de sistema distribuido de tres capas, con el objetivo de ejecutar el proyecto proporcionado por el profesor y realizar diferentes mejoras para aumentar su disponibilidad, tolerancia a fallos y capacidad de recuperación.</span></p><p style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important; margin-left: 0px !important; margin-right: 0px !important;"><span class="selected" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important; margin-left: 0px !important; margin-right: 0px !important; background-color: transparent !important;">El trabajo se realizó tomando como referencia el archivo ToDo.md, donde se encuentran las actividades y mejoras que deben implementarse en los diferentes componentes de la arquitectura.</span></p><p style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important; margin-left: 0px !important; margin-right: 0px !important;"><span class="selected" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important; margin-left: 0px !important; margin-right: 0px !important; background-color: transparent !important;">Los principales componentes trabajados fueron:</span></p><ul style="padding-inline-start: 32px; font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important; margin-left: 0px !important; margin-right: 0px !important;"><li style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important; margin-left: 0px !important; margin-right: 0px !important;"><p style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important; margin-left: 0px !important; margin-right: 0px !important;"><span class="selected" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important; margin-left: 0px !important; margin-right: 0px !important; background-color: transparent !important;">MongoDB: punto 2.1 del ToDo.md.</span></p></li><li style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important; margin-left: 0px !important; margin-right: 0px !important;"><p style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important; margin-left: 0px !important; margin-right: 0px !important;"><span class="selected" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important; margin-left: 0px !important; margin-right: 0px !important; background-color: transparent !important;">Redis: puntos 2.2 y 2.3 del ToDo.md.</span></p></li><li style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important; margin-left: 0px !important; margin-right: 0px !important;"><p style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important; margin-left: 0px !important; margin-right: 0px !important;"><span class="selected" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important; margin-left: 0px !important; margin-right: 0px !important; background-color: transparent !important;">GaleraDB: todo el punto 3 del ToDo.md.</span></p></li></ul><p style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important; margin-left: 0px !important; margin-right: 0px !important;"><span class="selected" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important; margin-left: 0px !important; margin-right: 0px !important; background-color: transparent !important;">Además de realizar las modificaciones de configuración, se prepararon diferentes pruebas para comprobar el comportamiento del sistema cuando alguno de sus nodos deja de estar disponible.</span></p><p style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important; margin-left: 0px !important; margin-right: 0px !important;"><span class="selected" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important; margin-left: 0px !important; margin-right: 0px !important; background-color: transparent !important;">La documentación está organizada de la siguiente manera:</span></p><ol style="padding-inline-start: 32px; font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important; margin-left: 0px !important; margin-right: 0px !important;"><li style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important; margin-left: 0px !important; margin-right: 0px !important;"><p style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important; margin-left: 0px !important; margin-right: 0px !important;"><span class="selected" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important; margin-left: 0px !important; margin-right: 0px !important; background-color: transparent !important;">Herramientas utilizadas.</span></p></li><li style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important; margin-left: 0px !important; margin-right: 0px !important;"><p style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important; margin-left: 0px !important; margin-right: 0px !important;"><span class="selected" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important; margin-left: 0px !important; margin-right: 0px !important; background-color: transparent !important;">Preparación del entorno.</span></p></li><li style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important; margin-left: 0px !important; margin-right: 0px !important;"><p style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important; margin-left: 0px !important; margin-right: 0px !important;"><span class="selected" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important; margin-left: 0px !important; margin-right: 0px !important; background-color: transparent !important;">Ejecución inicial del proyecto.</span></p></li><li style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important; margin-left: 0px !important; margin-right: 0px !important;"><p style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important; margin-left: 0px !important; margin-right: 0px !important;"><span class="selected" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important; margin-left: 0px !important; margin-right: 0px !important; background-color: transparent !important;">Revisión del archivo ToDo.md.</span></p></li><li style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important; margin-left: 0px !important; margin-right: 0px !important;"><p style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important; margin-left: 0px !important; margin-right: 0px !important;"><span class="selected" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important; margin-left: 0px !important; margin-right: 0px !important; background-color: transparent !important;">Mejoras realizadas en MongoDB.</span></p></li><li style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important; margin-left: 0px !important; margin-right: 0px !important;"><p style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important; margin-left: 0px !important; margin-right: 0px !important;"><span class="selected" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important; margin-left: 0px !important; margin-right: 0px !important; background-color: transparent !important;">Mejoras realizadas en Redis.</span></p></li><li style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important; margin-left: 0px !important; margin-right: 0px !important;"><p style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important; margin-left: 0px !important; margin-right: 0px !important;"><span class="selected" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important; margin-left: 0px !important; margin-right: 0px !important; background-color: transparent !important;">Persistencia de Redis.</span></p></li><li style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important; margin-left: 0px !important; margin-right: 0px !important;"><p style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important; margin-left: 0px !important; margin-right: 0px !important;"><span class="selected" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important; margin-left: 0px !important; margin-right: 0px !important; background-color: transparent !important;">Mejoras realizadas en GaleraDB.</span></p></li><li style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important; margin-left: 0px !important; margin-right: 0px !important;"><p style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important; margin-left: 0px !important; margin-right: 0px !important;"><span class="selected" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important; margin-left: 0px !important; margin-right: 0px !important; background-color: transparent !important;">Implementación de ProxySQL.</span></p></li><li style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important; margin-left: 0px !important; margin-right: 0px !important;"><p style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important; margin-left: 0px !important; margin-right: 0px !important;"><span class="selected" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important; margin-left: 0px !important; margin-right: 0px !important; background-color: transparent !important;">Configuración de lectura y escritura.</span></p></li><li style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important; margin-left: 0px !important; margin-right: 0px !important;"><p style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important; margin-left: 0px !important; margin-right: 0px !important;"><span class="selected" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important; margin-left: 0px !important; margin-right: 0px !important; background-color: transparent !important;">Configuración del pool de conexiones.</span></p></li><li style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important; margin-left: 0px !important; margin-right: 0px !important;"><p style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important; margin-left: 0px !important; margin-right: 0px !important;"><span class="selected" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important; margin-left: 0px !important; margin-right: 0px !important; background-color: transparent !important;">Ejecución de la arquitectura modificada.</span></p></li><li style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important; margin-left: 0px !important; margin-right: 0px !important;"><p style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important; margin-left: 0px !important; margin-right: 0px !important;"><span class="selected" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important; margin-left: 0px !important; margin-right: 0px !important; background-color: transparent !important;">Diagrama de la arquitectura.</span></p></li><li style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important; margin-left: 0px !important; margin-right: 0px !important;"><p style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important; margin-left: 0px !important; margin-right: 0px !important;"><span class="selected" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important; margin-left: 0px !important; margin-right: 0px !important; background-color: transparent !important;">Pruebas de tolerancia a fallos.</span></p></li><li style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important; margin-left: 0px !important; margin-right: 0px !important;"><p style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important; margin-left: 0px !important; margin-right: 0px !important;"><span class="selected" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important; margin-left: 0px !important; margin-right: 0px !important; background-color: transparent !important;">Resultados de las pruebas.</span></p></li><li style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important; margin-left: 0px !important; margin-right: 0px !important;"><p style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important; margin-left: 0px !important; margin-right: 0px !important;"><span class="selected" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important; margin-left: 0px !important; margin-right: 0px !important; background-color: transparent !important;">Conclusión.</span></p></li></ol><h2 style="font-family: &quot;Google Sans&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important; margin-left: 0px !important; margin-right: 0px !important;"><span class="selected" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important; margin-left: 0px !important; margin-right: 0px !important; background-color: transparent !important;">2. Herramientas utilizadas</span></h2><p style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important; margin-left: 0px !important; margin-right: 0px !important;"><span class="selected" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important; margin-left: 0px !important; margin-right: 0px !important; background-color: transparent !important;">Para desarrollar, modificar, ejecutar y probar el proyecto se utilizaron diferentes herramientas. Cada una cumplió una función específica durante el desarrollo.</span></p><h3 style="font-family: &quot;Google Sans&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important; margin-left: 0px !important; margin-right: 0px !important;"><span class="selected" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important; margin-left: 0px !important; margin-right: 0px !important; background-color: transparent !important;">2.1 Docker Desktop</span></h3><p style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important; margin-left: 0px !important; margin-right: 0px !important;"><span class="selected" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important; margin-left: 0px !important; margin-right: 0px !important; background-color: transparent !important;">Para ejecutar el sistema distribuido se utilizó Docker Desktop, ya que permite crear, iniciar, detener y administrar los diferentes contenedores que forman parte de la arquitectura.</span></p><p style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important; margin-left: 0px !important; margin-right: 0px !important;"><span class="selected" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important; margin-left: 0px !important; margin-right: 0px !important; background-color: transparent !important;">Docker fue una de las herramientas principales del proyecto debido a que los diferentes servicios de la aplicación se ejecutan mediante contenedores.</span></p><p style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important; margin-left: 0px !important; margin-right: 0px !important;"><span class="selected" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important; margin-left: 0px !important; margin-right: 0px !important; background-color: transparent !important;">Durante el desarrollo se utilizó Docker Desktop para:</span></p><ul style="padding-inline-start: 32px; font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important; margin-left: 0px !important; margin-right: 0px !important;"><li style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important; margin-left: 0px !important; margin-right: 0px !important;"><p style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important; margin-left: 0px !important; margin-right: 0px !important;"><span class="selected" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important; margin-left: 0px !important; margin-right: 0px !important; background-color: transparent !important;">Ejecutar los servicios del sistema.</span></p></li><li style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important; margin-left: 0px !important; margin-right: 0px !important;"><p style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important; margin-left: 0px !important; margin-right: 0px !important;"><span class="selected" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important; margin-left: 0px !important; margin-right: 0px !important; background-color: transparent !important;">Comprobar el estado de los contenedores.</span></p></li><li style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important; margin-left: 0px !important; margin-right: 0px !important;"><p style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important; margin-left: 0px !important; margin-right: 0px !important;"><span class="selected" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important; margin-left: 0px !important; margin-right: 0px !important; background-color: transparent !important;">Iniciar y detener servicios.</span></p></li><li style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important; margin-left: 0px !important; margin-right: 0px !important;"><p style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important; margin-left: 0px !important; margin-right: 0px !important;"><span class="selected" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important; margin-left: 0px !important; margin-right: 0px !important; background-color: transparent !important;">Revisar los logs de los contenedores.</span></p></li><li style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important; margin-left: 0px !important; margin-right: 0px !important;"><p style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important; margin-left: 0px !important; margin-right: 0px !important;"><span class="selected" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important; margin-left: 0px !important; margin-right: 0px !important; background-color: transparent !important;">Comprobar que los diferentes componentes estuvieran funcionando.</span></p></li><li style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important; margin-left: 0px !important; margin-right: 0px !important;"><p style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important; margin-left: 0px !important; margin-right: 0px !important;"><span class="selected" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important; margin-left: 0px !important; margin-right: 0px !important; background-color: transparent !important;">Simular la caída de determinados nodos durante las pruebas.</span></p></li></ul><p style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important; margin-left: 0px !important; margin-right: 0px !important;"><span class="selected" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important; margin-left: 0px !important; margin-right: 0px !important; background-color: transparent !important;">También permitió observar de forma visual los contenedores que forman parte de la infraestructura y comprobar cuáles se encontraban activos.</span></p><h3 style="font-family: &quot;Google Sans&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important; margin-left: 0px !important; margin-right: 0px !important;"><span class="selected" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important; margin-left: 0px !important; margin-right: 0px !important; background-color: transparent !important;">2.2 Visual Studio Code</span></h3><p style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important; margin-left: 0px !important; margin-right: 0px !important;"><span class="selected" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important; margin-left: 0px !important; margin-right: 0px !important; background-color: transparent !important;">Se utilizó Visual Studio Code como editor principal para revisar la estructura del proyecto, analizar los archivos de configuración y realizar las modificaciones necesarias.</span></p><p style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important; margin-left: 0px !important; margin-right: 0px !important;"><span class="selected" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important; margin-left: 0px !important; margin-right: 0px !important; background-color: transparent !important;">Desde Visual Studio Code se trabajó directamente con los archivos relacionados con Docker, MongoDB, Redis, GaleraDB, balanceadores y la aplicación.</span></p><p style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important; margin-left: 0px !important; margin-right: 0px !important;"><span class="selected" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important; margin-left: 0px !important; margin-right: 0px !important; background-color: transparent !important;">Entre las principales carpetas del proyecto se encuentran:</span></p><ul style="padding-inline-start: 32px; font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important; margin-left: 0px !important; margin-right: 0px !important;"><li style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important; margin-left: 0px !important; margin-right: 0px !important;"><p style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important; margin-left: 0px !important; margin-right: 0px !important;"><code style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important; margin-left: 0px !important; margin-right: 0px !important;"><span class="selected" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important; margin-left: 0px !important; margin-right: 0px !important; background-color: transparent !important;">application/</span></code></p></li><li style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important; margin-left: 0px !important; margin-right: 0px !important;"><p style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important; margin-left: 0px !important; margin-right: 0px !important;"><code style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important; margin-left: 0px !important; margin-right: 0px !important;"><span class="selected" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important; margin-left: 0px !important; margin-right: 0px !important; background-color: transparent !important;">database/</span></code></p></li><li style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important; margin-left: 0px !important; margin-right: 0px !important;"><p style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important; margin-left: 0px !important; margin-right: 0px !important;"><code style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important; margin-left: 0px !important; margin-right: 0px !important;"><span class="selected" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important; margin-left: 0px !important; margin-right: 0px !important; background-color: transparent !important;">haproxy/</span></code></p></li><li style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important; margin-left: 0px !important; margin-right: 0px !important;"><p style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important; margin-left: 0px !important; margin-right: 0px !important;"><code style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important; margin-left: 0px !important; margin-right: 0px !important;"><span class="selected" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important; margin-left: 0px !important; margin-right: 0px !important; background-color: transparent !important;">keepalived/</span></code></p></li><li style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important; margin-left: 0px !important; margin-right: 0px !important;"><p style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important; margin-left: 0px !important; margin-right: 0px !important;"><code style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important; margin-left: 0px !important; margin-right: 0px !important;"><span class="selected" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important; margin-left: 0px !important; margin-right: 0px !important; background-color: transparent !important;">mongo/</span></code></p></li><li style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important; margin-left: 0px !important; margin-right: 0px !important;"><p style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important; margin-left: 0px !important; margin-right: 0px !important;"><code style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important; margin-left: 0px !important; margin-right: 0px !important;"><span class="selected" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important; margin-left: 0px !important; margin-right: 0px !important; background-color: transparent !important;">redis/</span></code></p></li><li style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important; margin-left: 0px !important; margin-right: 0px !important;"><p style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important; margin-left: 0px !important; margin-right: 0px !important;"><code style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important; margin-left: 0px !important; margin-right: 0px !important;"><span class="selected" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important; margin-left: 0px !important; margin-right: 0px !important; background-color: transparent !important;">nagios/</span></code></p></li><li style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important; margin-left: 0px !important; margin-right: 0px !important;"><p style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important; margin-left: 0px !important; margin-right: 0px !important;"><code style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important; margin-left: 0px !important; margin-right: 0px !important;"><span class="selected" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important; margin-left: 0px !important; margin-right: 0px !important; background-color: transparent !important;">resilience-lab/</span></code></p></li><li style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important; margin-left: 0px !important; margin-right: 0px !important;"><p style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important; margin-left: 0px !important; margin-right: 0px !important;"><code style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important; margin-left: 0px !important; margin-right: 0px !important;"><span class="selected" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important; margin-left: 0px !important; margin-right: 0px !important; background-color: transparent !important;">web/</span></code></p></li></ul><p style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important; margin-left: 0px !important; margin-right: 0px !important;"><span class="selected" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important; margin-left: 0px !important; margin-right: 0px !important; background-color: transparent !important;">También se revisaron archivos importantes como:</span></p><ul style="padding-inline-start: 32px; font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important; margin-left: 0px !important; margin-right: 0px !important;"><li style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important; margin-left: 0px !important; margin-right: 0px !important;"><p style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important; margin-left: 0px !important; margin-right: 0px !important;"><code style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important; margin-left: 0px !important; margin-right: 0px !important;"><span class="selected" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important; margin-left: 0px !important; margin-right: 0px !important; background-color: transparent !important;">docker-compose.yml</span></code></p></li><li style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important; margin-left: 0px !important; margin-right: 0px !important;"><p style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important; margin-left: 0px !important; margin-right: 0px !important;"><code style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important; margin-left: 0px !important; margin-right: 0px !important;"><span class="selected" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important; margin-left: 0px !important; margin-right: 0px !important; background-color: transparent !important;">ToDo.md</span></code></p></li></ul><p style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important; margin-left: 0px !important; margin-right: 0px !important;"><span class="selected" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important; margin-left: 0px !important; margin-right: 0px !important; background-color: transparent !important;">Visual Studio Code permitió tener una visión general de cómo estaba organizado el proyecto y facilitó la modificación de los diferentes archivos de configuración.</span></p><h3 style="font-family: &quot;Google Sans&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important; margin-left: 0px !important; margin-right: 0px !important;"><span class="selected" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important; margin-left: 0px !important; margin-right: 0px !important; background-color: transparent !important;">2.3 Terminal y PowerShell</span></h3><p style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important; margin-left: 0px !important; margin-right: 0px !important;"><span class="selected" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important; margin-left: 0px !important; margin-right: 0px !important; background-color: transparent !important;">La terminal se utilizó para ejecutar los diferentes comandos necesarios durante el desarrollo y las pruebas.</span></p><p style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important; margin-left: 0px !important; margin-right: 0px !important;"><span class="selected" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important; margin-left: 0px !important; margin-right: 0px !important; background-color: transparent !important;">Desde la terminal se realizaron tareas como:</span></p><ul style="padding-inline-start: 32px; font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important; margin-left: 0px !important; margin-right: 0px !important;"><li style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important; margin-left: 0px !important; margin-right: 0px !important;"><p style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important; margin-left: 0px !important; margin-right: 0px !important;"><span class="selected" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important; margin-left: 0px !important; margin-right: 0px !important; background-color: transparent !important;">Clonar el repositorio.</span></p></li><li style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important; margin-left: 0px !important; margin-right: 0px !important;"><p style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important; margin-left: 0px !important; margin-right: 0px !important;"><span class="selected" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important; margin-left: 0px !important; margin-right: 0px !important; background-color: transparent !important;">Acceder a la carpeta del proyecto.</span></p></li><li style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important; margin-left: 0px !important; margin-right: 0px !important;"><p style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important; margin-left: 0px !important; margin-right: 0px !important;"><span class="selected" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important; margin-left: 0px !important; margin-right: 0px !important; background-color: transparent !important;">Abrir el proyecto en Visual Studio Code.</span></p></li><li style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important; margin-left: 0px !important; margin-right: 0px !important;"><p style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important; margin-left: 0px !important; margin-right: 0px !important;"><span class="selected" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important; margin-left: 0px !important; margin-right: 0px !important; background-color: transparent !important;">Levantar los contenedores.</span></p></li><li style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important; margin-left: 0px !important; margin-right: 0px !important;"><p style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important; margin-left: 0px !important; margin-right: 0px !important;"><span class="selected" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important; margin-left: 0px !important; margin-right: 0px !important; background-color: transparent !important;">Revisar el estado de los servicios.</span></p></li><li style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important; margin-left: 0px !important; margin-right: 0px !important;"><p style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important; margin-left: 0px !important; margin-right: 0px !important;"><span class="selected" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important; margin-left: 0px !important; margin-right: 0px !important; background-color: transparent !important;">Detener contenedores.</span></p></li><li style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important; margin-left: 0px !important; margin-right: 0px !important;"><p style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important; margin-left: 0px !important; margin-right: 0px !important;"><span class="selected" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important; margin-left: 0px !important; margin-right: 0px !important; background-color: transparent !important;">Consultar información de los servicios.</span></p></li><li style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important; margin-left: 0px !important; margin-right: 0px !important;"><p style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important; margin-left: 0px !important; margin-right: 0px !important;"><span class="selected" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important; margin-left: 0px !important; margin-right: 0px !important; background-color: transparent !important;">Realizar pruebas de funcionamiento.</span></p></li><li style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important; margin-left: 0px !important; margin-right: 0px !important;"><p style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important; margin-left: 0px !important; margin-right: 0px !important;"><span class="selected" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important; margin-left: 0px !important; margin-right: 0px !important; background-color: transparent !important;">Simular la caída de diferentes nodos.</span></p></li></ul><p style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important; margin-left: 0px !important; margin-right: 0px !important;"><strong style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important; margin-left: 0px !important; margin-right: 0px !important;"><span class="selected" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important; margin-left: 0px !important; margin-right: 0px !important; background-color: transparent !important;">Clonar el repositorio</span></strong></p><p style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important; margin-left: 0px !important; margin-right: 0px !important;"><span class="selected" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important; margin-left: 0px !important; margin-right: 0px !important; background-color: transparent !important;">El proyecto se obtuvo mediante Git utilizando:</span></p><pre style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important; margin-left: 0px !important; margin-right: 0px !important;"><code style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important; margin-left: 0px !important; margin-right: 0px !important;"><span class="selected" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important; margin-left: 0px !important; margin-right: 0px !important; background-color: transparent !important;">git clone https://github.com/tuxtter/distributedsystems.git
-</span><br class="ProseMirror-trailingBreak" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important; margin-left: 0px !important; margin-right: 0px !important;"></code></pre><p style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important; margin-left: 0px !important; margin-right: 0px !important;"><span class="selected" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important; margin-left: 0px !important; margin-right: 0px !important; background-color: transparent !important;">Después se ingresó a la carpeta del proyecto:</span></p><pre style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important; margin-left: 0px !important; margin-right: 0px !important;"><code style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important; margin-left: 0px !important; margin-right: 0px !important;"><span class="selected" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important; margin-left: 0px !important; margin-right: 0px !important; background-color: transparent !important;">cd distributedsystems
-</span><br class="ProseMirror-trailingBreak" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important; margin-left: 0px !important; margin-right: 0px !important;"></code></pre><p style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important; margin-left: 0px !important; margin-right: 0px !important;"><strong style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important; margin-left: 0px !important; margin-right: 0px !important;"><span class="selected" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important; margin-left: 0px !important; margin-right: 0px !important; background-color: transparent !important;">Abrir el proyecto en Visual Studio Code</span></strong></p><p style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important; margin-left: 0px !important; margin-right: 0px !important;"><span class="selected" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important; margin-left: 0px !important; margin-right: 0px !important; background-color: transparent !important;">Para abrir directamente la carpeta del proyecto:</span></p><pre style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important; margin-left: 0px !important; margin-right: 0px !important;"><code style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important; margin-left: 0px !important; margin-right: 0px !important;"><span class="selected" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important; margin-left: 0px !important; margin-right: 0px !important; background-color: transparent !important;">code .
-</span><br class="ProseMirror-trailingBreak" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important; margin-left: 0px !important; margin-right: 0px !important;"></code></pre><p style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important; margin-left: 0px !important; margin-right: 0px !important;"><strong style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important; margin-left: 0px !important; margin-right: 0px !important;"><span class="selected" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important; margin-left: 0px !important; margin-right: 0px !important; background-color: transparent !important;">Comprobar los contenedores</span></strong></p><p style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important; margin-left: 0px !important; margin-right: 0px !important;"><span class="selected" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important; margin-left: 0px !important; margin-right: 0px !important; background-color: transparent !important;">Para revisar los contenedores que se encuentran ejecutándose:</span></p><pre style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important; margin-left: 0px !important; margin-right: 0px !important;"><code style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important; margin-left: 0px !important; margin-right: 0px !important;"><span class="selected" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important; margin-left: 0px !important; margin-right: 0px !important; background-color: transparent !important;">docker ps --format "table {{.Names}}\t{{.Status}}"
-</span><br class="ProseMirror-trailingBreak" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important; margin-left: 0px !important; margin-right: 0px !important;"></code></pre><p style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important; margin-left: 0px !important; margin-right: 0px !important;"><strong style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important; margin-left: 0px !important; margin-right: 0px !important;"><span class="selected" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important; margin-left: 0px !important; margin-right: 0px !important; background-color: transparent !important;">Detener un contenedor</span></strong></p><p style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important; margin-left: 0px !important; margin-right: 0px !important;"><span class="selected" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important; margin-left: 0px !important; margin-right: 0px !important; background-color: transparent !important;">Durante las pruebas se utilizó:</span></p><pre style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important; margin-left: 0px !important; margin-right: 0px !important;"><code style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important; margin-left: 0px !important; margin-right: 0px !important;"><span class="selected" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important; margin-left: 0px !important; margin-right: 0px !important; background-color: transparent !important;">docker stop NOMBRE_DEL_CONTENEDOR
-</span><br class="ProseMirror-trailingBreak" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important; margin-left: 0px !important; margin-right: 0px !important;"></code></pre><p style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important; margin-left: 0px !important; margin-right: 0px !important;"><span class="selected" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important; margin-left: 0px !important; margin-right: 0px !important; background-color: transparent !important;">Este comando permitió detener determinados servicios de forma controlada para comprobar cómo responde el sistema ante la pérdida de un nodo.</span></p><h3 style="font-family: &quot;Google Sans&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important; margin-left: 0px !important; margin-right: 0px !important;"><span class="selected" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important; margin-left: 0px !important; margin-right: 0px !important; background-color: transparent !important;">2.4 Git y GitHub</span></h3><p style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important; margin-left: 0px !important; margin-right: 0px !important;"><span class="selected" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important; margin-left: 0px !important; margin-right: 0px !important; background-color: transparent !important;">Se utilizó Git para clonar y administrar el código del proyecto, mientras que GitHub se utilizó como plataforma para almacenar el repositorio y documentar el trabajo realizado.</span></p><p style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important; margin-left: 0px !important; margin-right: 0px !important;"><span class="selected" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important; margin-left: 0px !important; margin-right: 0px !important; background-color: transparent !important;">El repositorio base utilizado fue:</span></p><p style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important; margin-left: 0px !important; margin-right: 0px !important;"><code style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important; margin-left: 0px !important; margin-right: 0px !important;"><span class="selected" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important; margin-left: 0px !important; margin-right: 0px !important; background-color: transparent !important;">https://github.com/tuxtter/distributedsystems</span></code></p><p style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important; margin-left: 0px !important; margin-right: 0px !important;"><span class="selected" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important; margin-left: 0px !important; margin-right: 0px !important; background-color: transparent !important;">Git también permite mantener un registro de los cambios realizados durante el desarrollo del proyecto.</span></p><h3 style="font-family: &quot;Google Sans&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important; margin-left: 0px !important; margin-right: 0px !important;"><span class="selected" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important; margin-left: 0px !important; margin-right: 0px !important; background-color: transparent !important;">2.5 Archivos de configuración y documentación</span></h3><p style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important; margin-left: 0px !important; margin-right: 0px !important;"><span class="selected" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important; margin-left: 0px !important; margin-right: 0px !important; background-color: transparent !important;">Durante la revisión del proyecto se utilizaron los archivos de configuración y documentación incluidos en el repositorio.</span></p><p style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important; margin-left: 0px !important; margin-right: 0px !important;"><span class="selected" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important; margin-left: 0px !important; margin-right: 0px !important; background-color: transparent !important;">Uno de los archivos más importantes fue: </span><code style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important; margin-left: 0px !important; margin-right: 0px !important;"><span class="selected" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important; margin-left: 0px !important; margin-right: 0px !important; background-color: transparent !important;">ToDo.md</span></code></p><p style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important; margin-left: 0px !important; margin-right: 0px !important;"><span class="selected" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important; margin-left: 0px !important; margin-right: 0px !important; background-color: transparent !important;">Este archivo contiene los puntos que debían atenderse para mejorar la arquitectura.</span></p><p style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important; margin-left: 0px !important; margin-right: 0px !important;"><span class="selected" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important; margin-left: 0px !important; margin-right: 0px !important; background-color: transparent !important;">También se revisaron diferentes carpetas y archivos relacionados con los servicios de la infraestructura.</span></p>
-Carpeta o archivo | Función dentro del proyecto
--- | --
-application/ | Código de la API desarrollada en Node.js y sus archivos de configuración.
-database/ | Scripts SQL relacionados con la base de datos.
-haproxy/ | Configuración de los balanceadores y del enrutamiento de conexiones.
-keepalived/ | Configuración relacionada con la alta disponibilidad de los balanceadores.
-nagios/ | Archivos de configuración para el monitoreo de los servicios.
-resilience-lab/ | Material y herramientas para las pruebas de carga y resiliencia.
-web/ | Archivos del frontend y configuración de Nginx.
-mongo/ | Configuraciones y scripts relacionados con MongoDB.
-redis/ | Configuraciones relacionadas con Redis y Sentinel.
-ToDo.md | Lista de tareas y mejoras solicitadas para la arquitectura.
-docker-compose.yml | Definición de servicios y configuración de la infraestructura.
+# Sistema Distribuido de Alta Disponibilidad y Resiliencia
 
-<p style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important; margin-left: 0px !important; margin-right: 0px !important;"><span class="selected" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important; margin-left: 0px !important; margin-right: 0px !important; background-color: transparent !important;">En cada prueba se agregarán las evidencias correspondientes y una explicación de lo ocurrido.</span></p><h2 style="font-family: &quot;Google Sans&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important; margin-left: 0px !important; margin-right: 0px !important;"><span class="selected" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important; margin-left: 0px !important; margin-right: 0px !important; background-color: transparent !important;">30. Evidencias</span></h2><p style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important; margin-left: 0px !important; margin-right: 0px !important;"><span class="selected" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important; margin-left: 0px !important; margin-right: 0px !important; background-color: transparent !important;">En esta sección se colocarán las capturas obtenidas durante las diferentes pruebas.</span></p><h3 style="font-family: &quot;Google Sans&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important; margin-left: 0px !important; margin-right: 0px !important;"><span class="selected" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important; margin-left: 0px !important; margin-right: 0px !important; background-color: transparent !important;">30.1 Docker Desktop</span></h3><p style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important; margin-left: 0px !important; margin-right: 0px !important;"><em style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important; margin-left: 0px !important; margin-right: 0px !important;"><span class="selected" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important; margin-left: 0px !important; margin-right: 0px !important; background-color: transparent !important;">Pendiente: colocar captura de Docker Desktop mostrando los contenedores.</span></em></p><h3 style="font-family: &quot;Google Sans&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important; margin-left: 0px !important; margin-right: 0px !important;"><span class="selected" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important; margin-left: 0px !important; margin-right: 0px !important; background-color: transparent !important;">30.2 MongoDB</span></h3><p style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important; margin-left: 0px !important; margin-right: 0px !important;"><em style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important; margin-left: 0px !important; margin-right: 0px !important;"><span class="selected" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important; margin-left: 0px !important; margin-right: 0px !important; background-color: transparent !important;">Pendiente: colocar captura del Replica Set.</span></em></p><h3 style="font-family: &quot;Google Sans&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important; margin-left: 0px !important; margin-right: 0px !important;"><span class="selected" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important; margin-left: 0px !important; margin-right: 0px !important; background-color: transparent !important;">30.3 Redis</span></h3><p style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important; margin-left: 0px !important; margin-right: 0px !important;"><em style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important; margin-left: 0px !important; margin-right: 0px !important;"><span class="selected" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important; margin-left: 0px !important; margin-right: 0px !important; background-color: transparent !important;">Pendiente: colocar captura de Redis y Sentinel.</span></em></p><h3 style="font-family: &quot;Google Sans&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important; margin-left: 0px !important; margin-right: 0px !important;"><span class="selected" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important; margin-left: 0px !important; margin-right: 0px !important; background-color: transparent !important;">30.4 GaleraDB y ProxySQL</span></h3><p style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important; margin-left: 0px !important; margin-right: 0px !important;"><em style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important; margin-left: 0px !important; margin-right: 0px !important;"><span class="selected" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important; margin-left: 0px !important; margin-right: 0px !important; background-color: transparent !important;">Pendiente: colocar captura de GaleraDB y ProxySQL.</span></em></p><h3 style="font-family: &quot;Google Sans&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important; margin-left: 0px !important; margin-right: 0px !important;"><span class="selected" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important; margin-left: 0px !important; margin-right: 0px !important; background-color: transparent !important;">30.5 Nagios</span></h3><p style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important; margin-left: 0px !important; margin-right: 0px !important;"><em style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important; margin-left: 0px !important; margin-right: 0px !important;"><span class="selected" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important; margin-left: 0px !important; margin-right: 0px !important; background-color: transparent !important;">Pendiente: colocar capturas del monitoreo mediante Nagios.</span></em></p><h3 style="font-family: &quot;Google Sans&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important; margin-left: 0px !important; margin-right: 0px !important;"><span class="selected" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important; margin-left: 0px !important; margin-right: 0px !important; background-color: transparent !important;">30.6 Página web</span></h3><p style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important; margin-left: 0px !important; margin-right: 0px !important;"><em style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important; margin-left: 0px !important; margin-right: 0px !important;"><span class="selected" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important; margin-left: 0px !important; margin-right: 0px !important; background-color: transparent !important;">Pendiente: colocar capturas de la página funcionando durante las pruebas.</span></em></p><h2 style="font-family: &quot;Google Sans&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important; margin-left: 0px !important; margin-right: 0px !important;"><span class="selected" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important; margin-left: 0px !important; margin-right: 0px !important; background-color: transparent !important;">31. Conclusión</span></h2><p style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important; margin-left: 0px !important; margin-right: 0px !important;"><span class="selected" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important; margin-left: 0px !important; margin-right: 0px !important; background-color: transparent !important;">Durante este proyecto se trabajó con una arquitectura distribuida de tres capas utilizando diferentes herramientas para mejorar su disponibilidad y tolerancia a fallos.</span></p><p style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important; margin-left: 0px !important; margin-right: 0px !important;"><span class="selected" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important; margin-left: 0px !important; margin-right: 0px !important; background-color: transparent !important;">Docker Desktop permitió ejecutar y administrar los diferentes servicios mediante contenedores, mientras que Visual Studio Code se utilizó para revisar la estructura del proyecto y realizar las modificaciones necesarias. La terminal y PowerShell permitieron ejecutar comandos, iniciar los servicios, revisar su estado y realizar las diferentes pruebas.</span></p><p style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important; margin-left: 0px !important; margin-right: 0px !important;"><span class="selected" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important; margin-left: 0px !important; margin-right: 0px !important; background-color: transparent !important;">Las mejoras principales se enfocaron en MongoDB, Redis y GaleraDB, siguiendo los puntos establecidos en el archivo ToDo.md.</span></p><p style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important; margin-left: 0px !important; margin-right: 0px !important;"><span class="selected" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important; margin-left: 0px !important; margin-right: 0px !important; background-color: transparent !important;">En MongoDB se implementó un Replica Set de tres nodos, buscando evitar la dependencia de un único nodo y permitir que los miembros del conjunto participen en la elección del nodo primario.</span></p><p style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important; margin-left: 0px !important; margin-right: 0px !important;"><span class="selected" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important; margin-left: 0px !important; margin-right: 0px !important; background-color: transparent !important;">En Redis se configuró una arquitectura con replicación y Redis Sentinel, además de mecanismos de persistencia mediante AOF y RDB.</span></p><p style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important; margin-left: 0px !important; margin-right: 0px !important;"><span class="selected" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important; margin-left: 0px !important; margin-right: 0px !important; background-color: transparent !important;">En GaleraDB se incorporó ProxySQL para gestionar las conexiones entre la aplicación y los diferentes nodos del clúster. También se configuraron reglas para separar las operaciones de lectura y escritura y se estableció un límite de conexiones en la aplicación.</span></p><p style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important; margin-left: 0px !important; margin-right: 0px !important;"><span class="selected" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important; margin-left: 0px !important; margin-right: 0px !important; background-color: transparent !important;">Finalmente, las pruebas de tolerancia a fallos permitirán comprobar en la práctica cómo responde el sistema cuando determinados nodos dejan de estar disponibles.</span></p><p style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important; margin-left: 0px !important; margin-right: 0px !important;"><span class="selected" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important; margin-left: 0px !important; margin-right: 0px !important; background-color: transparent !important;">El objetivo principal de estas pruebas es comprobar que la arquitectura no dependa de un único componente y que, cuando sea posible, los servicios restantes puedan continuar atendiendo las solicitudes sin que el usuario perciba una interrupción del sistema.</span></p><p style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important; margin-left: 0px !important; margin-right: 0px !important;"><span class="selected" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important; margin-left: 0px !important; margin-right: 0px !important; background-color: transparent !important;">Los resultados finales, las capturas de las pruebas y el diagrama de arquitectura se incorporarán en los apartados correspondientes de esta documentación.</span></p></body></html><!--EndFragment-->
-</body>
-</html>
+## 1. Introducción
+
+En este proyecto trabajamos con una arquitectura de sistema distribuido de tres capas. El objetivo fue ejecutar el proyecto proporcionado por el profesor y mejorar su arquitectura para aumentar la disponibilidad, la tolerancia a fallos y la capacidad de recuperación de sus diferentes componentes.
+
+Para realizar el trabajo tomamos como referencia el archivo `ToDo.md`, que contiene las mejoras solicitadas para los componentes de la infraestructura.
+
+Los principales puntos que se trabajaron fueron:
+
+- **MongoDB:** punto 2.1 del `ToDo.md`.
+- **Redis:** puntos 2.2 y 2.3 del `ToDo.md`.
+- **GaleraDB:** todo el punto 3 del `ToDo.md`.
+
+Además de realizar las modificaciones de configuración, se prepararon pruebas para comprobar cómo responde el sistema cuando uno o varios nodos dejan de estar disponibles.
+
+La documentación explica las herramientas utilizadas, la preparación del entorno, las modificaciones realizadas y los espacios donde posteriormente se agregarán el diagrama de arquitectura y las evidencias de las pruebas.
+
+---
+
+## 2. Herramientas utilizadas
+
+Para desarrollar y probar el proyecto utilizamos diferentes herramientas. Cada una cumplió una función específica durante el trabajo.
+
+### 2.1 Docker Desktop
+
+Utilizamos Docker Desktop para ejecutar y administrar los contenedores que forman parte del sistema distribuido.
+
+Esta herramienta permitió visualizar los servicios, comprobar su estado y detener determinados contenedores durante las pruebas de tolerancia a fallos.
+
+Entre las tareas realizadas con Docker se encuentran:
+
+- Ejecutar los servicios del proyecto.
+- Comprobar qué contenedores estaban activos.
+- Revisar el estado de los servicios.
+- Consultar los registros de ejecución.
+- Detener nodos para simular fallos.
+- Comprobar el comportamiento de los servicios restantes.
+
+Docker fue especialmente importante porque los componentes de la arquitectura se ejecutan de manera independiente mediante contenedores.
+
+### 2.2 Visual Studio Code
+
+Utilizamos Visual Studio Code como editor principal para revisar la estructura del repositorio y modificar los archivos de configuración.
+
+Desde este editor trabajamos con los archivos de la aplicación, las configuraciones de las bases de datos y la infraestructura definida en Docker Compose.
+
+La estructura observada en el proyecto es la siguiente:
+
+    distributedsystems/
+    ├── .kilo/
+    ├── application/
+    │   ├── Dockerfile
+    │   ├── index.js
+    │   ├── init-db.js
+    │   └── package.json
+    ├── database/
+    ├── haproxy/
+    ├── keepalived/
+    ├── mongo/
+    ├── nagios/
+    ├── proxysql/
+    ├── redis/
+    ├── resilience-lab/
+    ├── web/
+    ├── .env
+    ├── .gitignore
+    ├── docker
+    ├── docker-compose.yml
+    ├── README.md
+    └── ToDo.md
+
+Esta estructura corresponde a las carpetas y archivos visibles en Visual Studio Code.
+
+Cada carpeta contiene componentes o configuraciones relacionadas con una parte de la infraestructura. Durante el desarrollo revisamos los archivos necesarios para implementar las mejoras solicitadas.
+
+### 2.3 Terminal y PowerShell
+
+La terminal se utilizó para ejecutar los comandos necesarios durante la preparación, el despliegue y las pruebas del proyecto.
+
+Entre las tareas realizadas se encuentran:
+
+- Clonar el repositorio.
+- Acceder a la carpeta del proyecto.
+- Abrir Visual Studio Code.
+- Iniciar los contenedores.
+- Revisar el estado de los servicios.
+- Detener contenedores.
+- Comprobar la conectividad entre equipos.
+- Ejecutar pruebas de funcionamiento.
+
+Para clonar el repositorio utilizamos:
+
+    git clone https://github.com/tuxtter/distributedsystems.git
+
+Después accedimos a la carpeta:
+
+    cd distributedsystems
+
+Para abrir el proyecto en Visual Studio Code:
+
+    code .
+
+Para revisar los contenedores activos:
+
+    docker ps --format "table {{.Names}}\t{{.Status}}"
+
+Para detener un contenedor durante las pruebas:
+
+    docker stop NOMBRE_DEL_CONTENEDOR
+
+### 2.4 Git y GitHub
+
+Utilizamos Git para obtener el repositorio y trabajar con sus archivos. GitHub sirve como plataforma para alojar el proyecto y documentar el desarrollo.
+
+El repositorio base utilizado fue:
+
+https://github.com/tuxtter/distributedsystems
+
+La documentación del proyecto se organizará en la Wiki de GitHub para explicar las herramientas utilizadas, las modificaciones realizadas y las pruebas efectuadas.
+
+### 2.5 Archivos importantes del proyecto
+
+Durante la revisión de la estructura identificamos los siguientes archivos y directorios:
+
+| Archivo o carpeta | Función |
+|---|---|
+| `application/` | Contiene el código de la API y sus archivos de configuración. |
+| `database/` | Contiene archivos relacionados con la base de datos. |
+| `haproxy/` | Contiene configuraciones de balanceo de carga. |
+| `keepalived/` | Contiene configuraciones relacionadas con la alta disponibilidad. |
+| `mongo/` | Contiene archivos relacionados con la configuración de MongoDB. |
+| `nagios/` | Contiene configuraciones relacionadas con el monitoreo. |
+| `proxysql/` | Contiene archivos de configuración de ProxySQL. |
+| `redis/` | Contiene archivos de configuración de Redis y Sentinel. |
+| `resilience-lab/` | Contiene recursos para las pruebas de carga y resiliencia. |
+| `web/` | Contiene los archivos del frontend y sus configuraciones. |
+| `.env` | Contiene variables de entorno utilizadas por los servicios. |
+| `docker-compose.yml` | Define los servicios que se ejecutan mediante Docker Compose. |
+| `README.md` | Contiene información general del proyecto. |
+| `ToDo.md` | Describe las tareas y mejoras solicitadas. |
+
+---
+
+## 3. Preparación del entorno de desarrollo
+
+Antes de modificar la arquitectura, preparamos el entorno de trabajo y revisamos la organización del repositorio.
+
+### 3.1 Clonación del repositorio
+
+Primero descargamos el proyecto proporcionado por el profesor desde GitHub:
+
+    git clone https://github.com/tuxtter/distributedsystems.git
+
+Después ingresamos a la carpeta del repositorio:
+
+    cd distributedsystems
+
+### 3.2 Apertura del proyecto
+
+Abrimos la carpeta del proyecto en Visual Studio Code:
+
+    code .
+
+Desde el explorador de archivos revisamos los directorios principales y localizamos los archivos relacionados con Docker, MongoDB, Redis, ProxySQL y la aplicación.
+
+### 3.3 Inicio de Docker Desktop
+
+Abrimos Docker Desktop para comprobar que el entorno estuviera preparado para ejecutar los contenedores.
+
+También utilizamos su interfaz para observar el estado de los servicios durante el desarrollo.
+
+### 3.4 Revisión del archivo ToDo.md
+
+Antes de comenzar con las modificaciones, revisamos el archivo `ToDo.md` para identificar los requisitos del proyecto.
+
+Esta revisión permitió organizar el trabajo de acuerdo con los puntos solicitados por el profesor:
+
+- MongoDB: punto 2.1.
+- Redis: puntos 2.2 y 2.3.
+- GaleraDB: todo el punto 3.
+
+A partir de estos requisitos se identificaron los componentes que debían modificarse y los archivos de configuración relacionados con cada uno.
+
+---
+
+## 4. Ejecución inicial del proyecto
+
+Antes de realizar las mejoras, el primer paso fue ejecutar el proyecto en Docker para comprobar su funcionamiento inicial.
+
+El archivo de orquestación que aparece en nuestro repositorio es `docker-compose.yml`.
+
+Para iniciar los servicios utilizamos:
+
+    docker compose up -d
+
+El parámetro `-d` permite ejecutar los contenedores en segundo plano.
+
+Después comprobamos el estado de los servicios mediante:
+
+    docker ps --format "table {{.Names}}\t{{.Status}}"
+
+Esta comprobación permitió revisar qué contenedores estaban activos antes de comenzar las modificaciones.
+
+También utilizamos Docker Desktop para observar los servicios y familiarizarnos con la arquitectura original.
+
+---
+
+## 5. Mejoras solicitadas en el ToDo.md
+
+Una vez revisada la arquitectura original, comenzamos a trabajar en las mejoras solicitadas por el profesor.
+
+El objetivo fue mejorar la disponibilidad de los servicios y reducir la dependencia de un único nodo.
+
+Los cambios se organizaron en tres bloques principales.
+
+### 5.1 MongoDB — Punto 2.1
+
+Se trabajó en la configuración de un Replica Set con tres nodos para mejorar la disponibilidad de la base de datos.
+
+### 5.2 Redis — Puntos 2.2 y 2.3
+
+Se trabajó en la replicación, la supervisión de los nodos mediante Redis Sentinel y los mecanismos de persistencia de datos.
+
+### 5.3 GaleraDB — Punto 3
+
+Se trabajó en la incorporación de ProxySQL, la administración de conexiones, la separación de operaciones de lectura y escritura y la configuración del pool de conexiones.
+
+Las siguientes secciones describen las mejoras implementadas.
+
+---
+
+## 6. Mejoras realizadas en MongoDB
+
+### 6.1 Objetivo
+
+El objetivo del punto 2.1 fue mejorar la disponibilidad de MongoDB y evitar que una única instancia representara un punto único de fallo.
+
+Para ello se configuró un Replica Set compuesto por tres nodos:
+
+- `mongodb1`
+- `mongodb2`
+- `mongodb3`
+
+El conjunto se identificó con el nombre `rs0`.
+
+### 6.2 Funcionamiento del Replica Set
+
+Un Replica Set permite que varios nodos de MongoDB mantengan copias de los datos y participen en un mecanismo de elección del nodo primario.
+
+De forma simplificada, la arquitectura se representa así:
+
+    MongoDB Replica Set: rs0
+
+             mongodb1
+                 |
+        +--------+--------+
+        |                 |
+        v                 v
+    mongodb2          mongodb3
+
+En condiciones normales, uno de los nodos actúa como primario y los otros participan como secundarios.
+
+Si el primario deja de estar disponible, los miembros restantes pueden elegir un nuevo primario cuando se cumplen las condiciones necesarias para la elección.
+
+### 6.3 Archivo de autenticación
+
+Para permitir la autenticación entre los miembros del Replica Set se utilizó un archivo denominado:
+
+    mongo/keyfile
+
+Este archivo se emplea como mecanismo de autenticación interna entre los nodos.
+
+Es importante mantener sus permisos restringidos para evitar que usuarios no autorizados puedan acceder a su contenido.
+
+### 6.4 Script de inicialización
+
+Para automatizar la inicialización del Replica Set se preparó el archivo:
+
+    mongo/rs-init.sh
+
+El propósito de este script es configurar el Replica Set `rs0` y registrar los nodos que forman parte del conjunto.
+
+De esta forma se facilita la inicialización de MongoDB dentro de la infraestructura.
+
+### 6.5 Configuración de los contenedores
+
+Los servicios de MongoDB se integraron en la configuración de Docker Compose.
+
+Los tres nodos utilizados son:
+
+    mongodb1
+    mongodb2
+    mongodb3
+
+La definición de estos servicios debe encontrarse en el archivo `docker-compose.yml` utilizado para levantar la arquitectura.
+
+### 6.6 Conexión desde la aplicación
+
+También se trabajó en la conexión de la aplicación con MongoDB para que el cliente pudiera conocer varios miembros del Replica Set.
+
+La URI de conexión multi-seed utilizada como referencia es:
+
+    mongodb://mongodb1:27017,mongodb2:27017,mongodb3:27017/db
+
+La configuración de la aplicación se relaciona con archivos como:
+
+    application/index.js
+    application/.env
+
+La URI definitiva debe coincidir con los nombres de los servicios, las variables de entorno y la configuración real del entorno Docker.
+
+Al proporcionar varios nodos, el cliente puede descubrir los miembros del Replica Set y localizar al primario.
+
+### 6.7 Beneficio de la mejora
+
+La configuración del Replica Set permite reducir la dependencia de un único nodo.
+
+Sin embargo, la continuidad del servicio depende de que los miembros restantes puedan comunicarse y mantener el quórum necesario para elegir un primario.
+
+Por esta razón, las pruebas de caída de uno o varios nodos son necesarias para comprobar el comportamiento real de la configuración.
+
+---
+
+## 7. Mejoras realizadas en Redis — Punto 2.2
+
+### 7.1 Objetivo
+
+El objetivo fue mejorar la disponibilidad de Redis mediante replicación y supervisión automática.
+
+Para ello se configuró una instancia principal y una réplica:
+
+- `redis-master`
+- `redis-replica`
+
+La instancia principal recibe las operaciones de escritura y la réplica mantiene una copia de los datos mediante el mecanismo de replicación configurado.
+
+### 7.2 Configuración de Redis
+
+El archivo principal de configuración utilizado es:
+
+    redis/redis.conf
+
+En este archivo se definen los parámetros necesarios para el funcionamiento de Redis y su comunicación con la réplica.
+
+### 7.3 Redis Sentinel
+
+Para supervisar el estado de Redis se configuraron tres instancias de Sentinel.
+
+Los archivos relacionados son:
+
+    redis/sentinel-1.conf
+    redis/sentinel-2.conf
+    redis/sentinel-3.conf
+
+Los tres Sentinel supervisan el estado del nodo principal y participan en la detección de fallos.
+
+Cuando se cumplen las condiciones de quórum y se detecta una caída del primario, Sentinel puede iniciar un proceso de failover para promover una réplica.
+
+De forma simplificada, la arquitectura es:
+
+    Sentinel 1 ----+
+                   |
+    Sentinel 2 ----+---- Supervisión de Redis
+                   |
+    Sentinel 3 ----+
+
+             redis-master
+                   |
+                   v
+             redis-replica
+
+La configuración de Sentinel debe coincidir con los nombres de los servicios, los puertos y los parámetros establecidos en Docker Compose.
+
+### 7.4 Beneficio de la mejora
+
+La incorporación de Redis Sentinel permite supervisar el estado del servicio y automatizar el proceso de conmutación por error.
+
+Esto ayuda a mejorar la disponibilidad de Redis, aunque el resultado depende de que la réplica esté correctamente sincronizada y de que Sentinel pueda completar el proceso de failover.
+
+---
+
+## 8. Persistencia de Redis — Punto 2.3
+
+### 8.1 Objetivo
+
+Además de mejorar la disponibilidad, era necesario reducir el riesgo de pérdida de datos ante reinicios de Redis.
+
+Para ello se trabajó con los mecanismos de persistencia AOF y RDB.
+
+### 8.2 AOF — Append Only File
+
+AOF permite registrar las operaciones realizadas sobre Redis en un archivo.
+
+Este mecanismo ayuda a reconstruir el estado de los datos cuando Redis vuelve a iniciarse.
+
+La configuración correspondiente se encuentra en:
+
+    redis/redis.conf
+
+### 8.3 RDB — Redis Database Snapshots
+
+RDB permite generar snapshots periódicos del estado de la base de datos.
+
+Estos archivos pueden utilizarse para recuperar una versión guardada de los datos.
+
+De forma simplificada, Redis dispone de los siguientes mecanismos:
+
+    Redis
+      |
+      +---- AOF: registro de operaciones
+      |
+      +---- RDB: snapshots periódicos
+
+### 8.4 Beneficio de la mejora
+
+La combinación de AOF y RDB ofrece alternativas para recuperar los datos después de un reinicio.
+
+La cantidad de información que puede recuperarse depende de la configuración de persistencia, la frecuencia de los snapshots y las políticas de escritura de AOF.
+
+---
+
+## 9. Mejoras realizadas en GaleraDB — Punto 3
+
+### 9.1 Objetivo
+
+El objetivo del punto 3 fue mejorar la forma en que la aplicación se conecta al clúster GaleraDB.
+
+La arquitectura utiliza tres nodos:
+
+- `galera1`
+- `galera2`
+- `galera3`
+
+El objetivo es evitar que la aplicación dependa directamente de un único nodo y disponer de un mecanismo centralizado para gestionar las conexiones.
+
+### 9.2 Estructura del clúster
+
+De forma simplificada, GaleraDB está compuesto por tres nodos:
+
+    GaleraDB Cluster
+
+       galera1
+          |
+    +-----+-----+
+    |           |
+    v           v
+  galera2    galera3
+
+Los nodos forman parte de un clúster que mantiene la información sincronizada de acuerdo con la configuración de Galera.
+
+La disponibilidad del clúster depende de su estado, de la comunicación entre los miembros y de las condiciones necesarias para continuar aceptando operaciones.
+
+---
+
+## 10. Incorporación de ProxySQL
+
+### 10.1 ProxySQL como intermediario
+
+Una de las mejoras principales fue incorporar ProxySQL como intermediario entre la aplicación y GaleraDB.
+
+En lugar de conectarse directamente a un nodo específico, la aplicación utiliza ProxySQL para gestionar las conexiones hacia el clúster.
+
+La estructura general es:
+
+    Aplicación Node.js
+           |
+           v
+        ProxySQL
+           |
+     +-----+-----+
+     |     |     |
+     v     v     v
+  galera1 galera2 galera3
+
+### 10.2 Puertos de ProxySQL
+
+Los puertos utilizados habitualmente para esta configuración son:
+
+- `6033`: conexiones de las aplicaciones.
+- `6032`: interfaz administrativa de ProxySQL.
+
+La configuración definitiva debe coincidir con la que se encuentre definida en el archivo de configuración y en Docker Compose.
+
+### 10.3 Archivo de configuración
+
+El archivo relacionado con ProxySQL es:
+
+    proxysql/proxysql.cnf
+
+En él se definen los parámetros necesarios para registrar los servidores de GaleraDB, administrar los grupos de hosts y configurar las reglas de enrutamiento.
+
+### 10.4 Beneficio de la mejora
+
+ProxySQL permite centralizar la administración de las conexiones y facilita el enrutamiento hacia los nodos disponibles.
+
+Su comportamiento ante una caída depende de los monitores, los grupos de hosts y las reglas de configuración definidas.
+
+---
+
+## 11. Separación de consultas de lectura y escritura
+
+### 11.1 Objetivo
+
+Otra de las mejoras trabajadas fue separar las consultas de lectura de las operaciones que modifican datos.
+
+Esta técnica se conoce como Read/Write Split.
+
+Las consultas de lectura incluyen operaciones como:
+
+    SELECT
+
+Las operaciones de escritura incluyen:
+
+    INSERT
+    UPDATE
+    DELETE
+
+Las reglas de enrutamiento se configuran en ProxySQL mediante el archivo:
+
+    proxysql/proxysql.cnf
+
+### 11.2 Funcionamiento general
+
+La idea es que ProxySQL identifique el tipo de consulta y la dirija al grupo de servidores correspondiente.
+
+De forma simplificada:
+
+    Aplicación
+        |
+        v
+     ProxySQL
+        |
+        +------ Consultas de escritura
+        |                  |
+        |                  v
+        |          Grupo de escritura
+        |
+        +------ Consultas de lectura
+                           |
+                           v
+                   Grupo de lectura
+
+Las reglas reales deben configurarse de acuerdo con los grupos de hosts y las características del clúster.
+
+### 11.3 Beneficio de la mejora
+
+La separación de lecturas y escrituras puede ayudar a distribuir la carga y mejorar el aprovechamiento de los recursos.
+
+Sin embargo, es importante comprobar que las reglas sean compatibles con la configuración real de GaleraDB y que las consultas que requieren datos actualizados se dirijan al grupo apropiado.
+
+---
+
+## 12. Configuración del pool de conexiones
+
+### 12.1 Objetivo
+
+Para controlar la cantidad de conexiones abiertas por la aplicación, se trabajó en la configuración del pool de conexiones.
+
+En el archivo de la aplicación:
+
+    application/index.js
+
+se utilizó el parámetro:
+
+    connectionLimit: 20
+
+Este valor establece el límite de conexiones del pool de la aplicación cuando el controlador utilizado admite esta opción.
+
+### 12.2 Relación con ProxySQL
+
+También es necesario coordinar los límites de conexión de la aplicación con los parámetros establecidos en ProxySQL.
+
+El objetivo es evitar que un número excesivo de conexiones sature los servicios durante momentos de alta demanda.
+
+### 12.3 Beneficio de la mejora
+
+La configuración del pool permite controlar el número de conexiones que utiliza cada instancia de la aplicación.
+
+Esto contribuye a administrar mejor los recursos y a reducir el riesgo de saturación, siempre que los límites estén ajustados de acuerdo con la capacidad de la infraestructura.
+
+---
+
+## 13. Resumen de las mejoras realizadas
+
+| Componente | Mejora | Objetivo |
+|---|---|---|
+| MongoDB | Replica Set de tres nodos | Mejorar la disponibilidad de la base de datos. |
+| MongoDB | Archivo `keyfile` | Permitir la autenticación entre los miembros. |
+| MongoDB | Script `rs-init.sh` | Automatizar la inicialización del Replica Set. |
+| MongoDB | Conexión multi-seed | Permitir que el cliente conozca varios nodos. |
+| Redis | Replicación | Mantener una copia de los datos. |
+| Redis | Sentinel | Supervisar el estado del nodo principal. |
+| Redis | Failover | Facilitar la promoción de una réplica. |
+| Redis | AOF | Registrar operaciones para la recuperación de datos. |
+| Redis | RDB | Crear snapshots periódicos. |
+| GaleraDB | Clúster de tres nodos | Distribuir los datos entre los miembros del clúster. |
+| GaleraDB | ProxySQL | Centralizar la gestión de conexiones. |
+| GaleraDB | Read/Write Split | Separar el enrutamiento de lecturas y escrituras. |
+| Aplicación | Pool de conexiones | Controlar el número de conexiones abiertas. |
+
+---
+
+## 14. Ejecución de la arquitectura modificada
+
+Una vez realizadas las modificaciones, se debe ejecutar la infraestructura utilizando el archivo `docker-compose.yml` que aparece en el repositorio.
+
+Para iniciar los servicios:
+
+    docker compose up -d
+
+Para comprobar los contenedores:
+
+    docker ps --format "table {{.Names}}\t{{.Status}}"
+
+Si se necesita consultar los registros de un servicio específico:
+
+    docker logs NOMBRE_DEL_CONTENEDOR
+
+Estos comandos permiten revisar el estado de la infraestructura y detectar posibles problemas de inicio.
+
+Antes de comenzar las pruebas, se debe comprobar que los servicios estén correctamente configurados y que las bases de datos hayan terminado su proceso de inicialización.
+
+---
+
+## 15. Diagrama de la arquitectura
+
+En este apartado se agregará el diagrama general de la arquitectura del sistema distribuido.
+
+**Pendiente: insertar aquí el diagrama de arquitectura.**
+
+El diagrama deberá mostrar, según corresponda a la configuración implementada:
+
+- Capa de presentación.
+- Balanceadores de carga.
+- Servidores web.
+- Capa de aplicación.
+- Instancias de la API.
+- Replica Set de MongoDB.
+- Redis principal y réplica.
+- Instancias de Redis Sentinel.
+- ProxySQL.
+- Nodos de GaleraDB.
+- Comunicación entre los componentes.
+
+---
+
+## 16. Pruebas de tolerancia a fallos
+
+Después de implementar las mejoras, se realizarán pruebas para comprobar cómo responde el sistema cuando uno o varios nodos dejan de estar disponibles.
+
+El objetivo es comprobar si los mecanismos de replicación, supervisión y enrutamiento permiten mantener operativos los servicios restantes.
+
+Los resultados deben registrarse junto con las capturas correspondientes.
+
+### 16.1 Prueba de MongoDB: caída de un nodo
+
+**Escenario**
+
+Se detendrá uno de los nodos de MongoDB.
+
+**Objetivo**
+
+Comprobar si el Replica Set mantiene un primario disponible y si la aplicación puede continuar realizando las operaciones necesarias.
+
+**Comando**
+
+    docker stop NOMBRE_REAL_DEL_CONTENEDOR_MONGODB1
+
+**Comprobaciones**
+
+- Estado de los nodos restantes.
+- Estado del Replica Set.
+- Disponibilidad del primario.
+- Respuesta de la aplicación.
+- Funcionamiento de la página web.
+
+**Evidencia**
+
+Pendiente: agregar las capturas de la prueba.
+
+### 16.2 Prueba de MongoDB: caída de dos nodos
+
+**Escenario**
+
+Se detendrán dos nodos de MongoDB, dejando solamente uno activo.
+
+**Objetivo**
+
+Comprobar el comportamiento del Replica Set cuando pierde la mayoría de sus miembros.
+
+**Comandos**
+
+    docker stop NOMBRE_REAL_DEL_CONTENEDOR_MONGODB1
+    docker stop NOMBRE_REAL_DEL_CONTENEDOR_MONGODB2
+
+**Consideración técnica**
+
+Un Replica Set de tres miembros normalmente necesita la mayoría de sus votos para elegir un primario. Si solamente queda un miembro disponible, es posible que no pueda elegir un primario y que las operaciones de escritura dejen de estar disponibles.
+
+Por ello, esta prueba permite comprobar los límites reales de la tolerancia a fallos de MongoDB.
+
+**Evidencia**
+
+Pendiente: agregar las capturas y los resultados obtenidos.
+
+### 16.3 Prueba de Redis: caída del nodo principal
+
+**Escenario**
+
+Se detendrá la instancia principal de Redis.
+
+**Comando**
+
+    docker stop NOMBRE_REAL_DEL_CONTENEDOR_REDIS_MASTER
+
+**Objetivo**
+
+Comprobar si Sentinel detecta la caída y promueve la réplica cuando se cumplen las condiciones necesarias.
+
+**Comprobaciones**
+
+- Estado de los Sentinel.
+- Estado de la réplica.
+- Resultado del failover.
+- Disponibilidad de Redis para la aplicación.
+- Funcionamiento de la página web.
+
+**Evidencia**
+
+Pendiente: agregar las capturas y los resultados obtenidos.
+
+### 16.4 Prueba de GaleraDB: caída de un nodo
+
+**Escenario**
+
+Se detendrá uno de los nodos de GaleraDB.
+
+**Comando**
+
+    docker stop NOMBRE_REAL_DEL_CONTENEDOR_GALERA1
+
+**Objetivo**
+
+Comprobar si ProxySQL detecta la indisponibilidad del nodo y dirige las consultas a los miembros disponibles.
+
+**Comprobaciones**
+
+- Estado de los nodos restantes.
+- Estado de ProxySQL.
+- Respuesta de las consultas.
+- Funcionamiento de la aplicación.
+- Funcionamiento de la página web.
+
+**Evidencia**
+
+Pendiente: agregar las capturas y los resultados obtenidos.
+
+### 16.5 Prueba de caída de la capa web
+
+**Escenario**
+
+Se detendrá uno de los servidores web.
+
+**Objetivo**
+
+Comprobar si el balanceador dirige las peticiones a los servidores restantes.
+
+**Comando**
+
+    docker stop NOMBRE_REAL_DEL_CONTENEDOR_WEB1
+
+**Comprobaciones**
+
+- Respuesta de la página.
+- Estado del balanceador.
+- Estado de los servidores web restantes.
+- Alertas registradas en Nagios.
+
+**Evidencia**
+
+Pendiente: agregar las capturas de la página funcionando y del monitoreo.
+
+### 16.6 Prueba de caída de la capa de aplicación
+
+**Escenario**
+
+Se detendrá una de las instancias de la API.
+
+**Objetivo**
+
+Comprobar si las otras instancias continúan atendiendo las solicitudes.
+
+**Comando**
+
+    docker stop NOMBRE_REAL_DEL_CONTENEDOR_APP1
+
+**Comprobaciones**
+
+- Respuesta de la API.
+- Estado del balanceador de aplicación.
+- Estado de las instancias restantes.
+- Códigos HTTP obtenidos.
+- Alertas registradas en Nagios.
+
+**Evidencia**
+
+Pendiente: agregar las capturas y los resultados obtenidos.
+
+### 16.7 Prueba de Chaos Engineering
+
+**Escenario**
+
+Se simulará un fallo múltiple deteniendo dos nodos de GaleraDB.
+
+**Objetivo**
+
+Observar cómo responde la infraestructura ante la pérdida simultánea de varios nodos.
+
+**Comandos**
+
+    docker stop NOMBRE_REAL_DEL_CONTENEDOR_GALERA1
+    docker stop NOMBRE_REAL_DEL_CONTENEDOR_GALERA2
+
+**Consideración técnica**
+
+La disponibilidad de GaleraDB depende del estado del clúster y de las condiciones de quórum. Por ello, no se debe asumir que el nodo restante podrá aceptar escrituras sin verificar primero el estado real del clúster.
+
+**Comprobaciones**
+
+- Estado de GaleraDB.
+- Estado de ProxySQL.
+- Alertas de Nagios.
+- Respuesta de la aplicación.
+- Funcionamiento de la página web.
+
+**Evidencia**
+
+Pendiente: agregar las capturas y los resultados obtenidos.
+
+---
+
+## 17. Pruebas de carga
+
+Además de las pruebas de caída de nodos, se realizarán pruebas para observar el comportamiento del sistema cuando recibe múltiples solicitudes.
+
+Para ello se utilizarán dos equipos conectados a la misma red local.
+
+### 17.1 PC A: servidor
+
+La PC A ejecutará la infraestructura mediante Docker Desktop.
+
+En este equipo estarán los contenedores que forman parte del sistema distribuido.
+
+### 17.2 PC B: cliente
+
+La PC B se utilizará para generar solicitudes hacia la infraestructura y comprobar la respuesta de la aplicación.
+
+### 17.3 Comprobación de conectividad
+
+Antes de comenzar, se comprobará que ambos equipos puedan comunicarse mediante la red local.
+
+Desde PowerShell, en la PC A, se puede habilitar la respuesta a solicitudes ICMPv4 mediante una regla de firewall ejecutada con permisos de administrador:
+
+    New-NetFirewallRule -Name "Allow_Ping" -DisplayName "Permitir Ping" -Protocol ICMPv4 -IcmpType 8 -Action Allow
+
+Después, desde la PC B, se comprobará la conectividad:
+
+    ping DIRECCION_IP_PC_A
+
+### 17.4 Generación de solicitudes
+
+Desde PowerShell, en la PC B, se pueden generar múltiples solicitudes hacia la dirección del servidor.
+
+El siguiente ejemplo utiliza una dirección IP de referencia que debe sustituirse por la dirección real del equipo servidor:
+
+    1..50 | ForEach-Object {
+        Start-Job -ScriptBlock {
+            1..20 | ForEach-Object {
+                Invoke-WebRequest -Uri "http://DIRECCION_IP_PC_A/" -UseBasicParsing
+            }
+        }
+    }
+
+Este ejemplo genera trabajos en paralelo para realizar múltiples solicitudes HTTP.
+
+**Nota:** la cantidad de trabajos y solicitudes debe ajustarse a la capacidad de los equipos. También conviene controlar y cerrar los trabajos de PowerShell una vez finalizada la prueba.
+
+### 17.5 Comprobaciones
+
+Durante la prueba se observarán:
+
+- Disponibilidad de la página.
+- Respuestas HTTP.
+- Estado de los contenedores.
+- Comportamiento de los balanceadores.
+- Uso de recursos.
+- Comportamiento de las bases de datos.
+
+**Evidencia**
+
+Pendiente: agregar las capturas de la prueba de carga.
+
+---
+
+## 18. Tabla de resultados
+
+Los resultados de las pruebas se registrarán en la siguiente tabla.
+
+| Prueba | Componente afectado | ¿La página continuó funcionando? | Resultado |
+|---|---|---|---|
+| Caída de un nodo MongoDB | MongoDB | Pendiente | Pendiente |
+| Caída de dos nodos MongoDB | MongoDB | Pendiente | Pendiente |
+| Caída del principal de Redis | Redis | Pendiente | Pendiente |
+| Caída de un nodo GaleraDB | GaleraDB | Pendiente | Pendiente |
+| Caída de un servidor web | Capa de presentación | Pendiente | Pendiente |
+| Caída de una instancia de la API | Capa de aplicación | Pendiente | Pendiente |
+| Caída simultánea de dos nodos GaleraDB | GaleraDB | Pendiente | Pendiente |
+| Prueba de carga | Arquitectura completa | Pendiente | Pendiente |
+
+En cada caso se documentará lo que ocurrió realmente, incluyendo las posibles interrupciones, los errores encontrados y la forma en que se recuperó el servicio.
+
+---
+
+## 19. Evidencias del proyecto
+
+En este apartado se agregarán las capturas obtenidas durante el desarrollo y las pruebas.
+
+### 19.1 Docker Desktop
+
+Pendiente: insertar una captura de Docker Desktop mostrando los contenedores del proyecto.
+
+### 19.2 MongoDB
+
+Pendiente: insertar capturas de los nodos y del estado del Replica Set.
+
+### 19.3 Redis
+
+Pendiente: insertar capturas de Redis, la réplica y Sentinel.
+
+### 19.4 GaleraDB y ProxySQL
+
+Pendiente: insertar capturas de los nodos del clúster y la configuración de ProxySQL.
+
+### 19.5 Nagios
+
+Pendiente: insertar capturas del monitoreo y las alertas generadas durante las pruebas.
+
+### 19.6 Página web
+
+Pendiente: insertar capturas que muestren el funcionamiento de la página durante las pruebas de tolerancia a fallos.
+
+---
+
+## 20. Conclusión
+
+Durante este proyecto trabajamos en la ejecución y mejora de una arquitectura distribuida de tres capas.
+
+Para ello utilizamos Docker Desktop para ejecutar y administrar los contenedores, Visual Studio Code para revisar y modificar los archivos del proyecto y la terminal para ejecutar los comandos necesarios durante el desarrollo.
+
+Las mejoras se centraron en los componentes solicitados en el archivo `ToDo.md`.
+
+En MongoDB se trabajó en la configuración de un Replica Set de tres nodos para mejorar la disponibilidad de la base de datos.
+
+En Redis se trabajó en la replicación, la supervisión mediante Sentinel y los mecanismos de persistencia AOF y RDB.
+
+En GaleraDB se incorporó ProxySQL como intermediario entre la aplicación y el clúster. También se trabajó en el enrutamiento de consultas y el control de las conexiones.
+
+Finalmente, se prepararon diferentes pruebas para comprobar el comportamiento de los servicios cuando uno o varios nodos dejan de estar disponibles.
+
+Los resultados de estas pruebas, junto con el diagrama de arquitectura y las evidencias, se incorporarán en los apartados correspondientes para documentar el funcionamiento real de la infraestructura.
