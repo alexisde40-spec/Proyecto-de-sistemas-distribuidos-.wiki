@@ -568,7 +568,9 @@ galera3
 <p>También se comprobará si la aplicación continúa respondiendo correctamente.</p>
 <h3>Evidencia</h3>
 <blockquote>
-<p><strong>Pendiente: colocar aquí las capturas y resultados.</strong></p>
+<p><strong>
+<img width="1657" height="566" alt="Captura de pantalla 2026-10-25 223800" src="https://github.com/user-attachments/assets/e5a27abe-4810-43a0-b031-dbf0429175df" />
+</strong></p>
 </blockquote></body></html><!--EndFragment-->
 </body>
 </html>
