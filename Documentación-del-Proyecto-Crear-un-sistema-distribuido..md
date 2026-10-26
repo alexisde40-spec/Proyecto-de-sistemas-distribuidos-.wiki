@@ -1146,7 +1146,8 @@ Chaos Engineering | galera1 + galera2 | Terminado | Terminado
 * **Resultado Esperado:** Restablecimiento automático de dependencias en el orden adecuado.
 * **Monitoreo en Nagios:** Todos los servicios regresan a estado `OK`.
 
----
+<img width="829" height="815" alt="Captura de pantalla 2026-10-26 020932" src="https://github.com/user-attachments/assets/98dd4a1b-9a34-4688-a873-e02d2af6ed95" />
+
 
 ## FASE 5: Observabilidad y Telemetría
 
@@ -1157,6 +1158,11 @@ Chaos Engineering | galera1 + galera2 | Terminado | Terminado
   2. Enceder el contenedor: `docker start distributed-three-tier-web1-1`. Cronometrar los segundos hasta que regrese a `OK` (**MTTR**).
 * **Resultado Esperado:** Registro documentado de los tiempos de reacción del sistema de monitoreo.
 * **Monitoreo en Nagios:** `State History` y `Notifications`.
+<img width="961" height="386" alt="Captura de pantalla 2026-10-26 021043" src="https://github.com/user-attachments/assets/1c77c011-c56c-40e2-8dcb-5c5f7670ea5a" />
+<img width="1862" height="988" alt="Captura de pantalla 2026-10-26 021304" src="https://github.com/user-attachments/assets/f556108d-472b-456d-b2ad-2946e7f7f141" />
+
+<img width="1906" height="873" alt="image" src="https://github.com/user-attachments/assets/7fd015f9-f941-47ce-8650-1cf1658c1441" />
+
 
 
 
