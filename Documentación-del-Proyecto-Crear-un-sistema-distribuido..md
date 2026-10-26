@@ -732,6 +732,422 @@ Chaos Engineering | galera1 + galera2 | Terminado | Terminado
 
 <h1>30.Pruebas desarrolladas en base al archivo TEST-PLAN.md</h1>
 
+# Plan Global de Pruebas de Resiliencia, Rendimiento, Alta Disponibilidad (HA) e Ingeniería de Caos
+
+**Entorno:** Windows PowerShell / Docker Desktop  
+**Prefijo de Contenedores:** `distributed-three-tier-`  
+**VIPs de HA (Keepalived):** Capa de Presentación (`172.30.0.250`), Capa de Aplicación (`172.30.0.251`)
+
+---
+
+## FASE 1: Pruebas Funcionales y de Línea Base (Baseline)
+
+### Prueba 1: Verificación de Salud de la API
+* **Propósito:** Confirmar que la API responde correctamente a través de la IP Virtual del balanceador.
+* **Comando:**
+  ```powershell
+  curl.exe -i http://localhost/api/health
+  ```
+* **Resultado Esperado:** Código HTTP `200 OK` y estado `healthy`.
+* **Monitoreo en Nagios:** `Services` $\rightarrow$ `check_http_application_api`.
+
+<img width="730" height="405" alt="image" src="https://github.com/user-attachments/assets/fbcf09aa-a2a1-419f-a6c9-9346d32b82ec" />
+
+
+### Prueba 2: Verificación del Quórum de Galera DB
+* **Propósito:** Garantizar que los 3 nodos MariaDB están sincronizados y forman quórum.
+* **Comando:**
+  ```powershell
+  docker exec -it distributed-three-tier-galera1-1 mysql -u root -p'secret' -e "SHOW GLOBAL STATUS LIKE 'wsrep_cluster_size';"
+  ```
+* **Resultado Esperado:** La variable `wsrep_cluster_size` muestra el valor `3`.
+* **Monitoreo en Nagios:** `Services` $\rightarrow$ `check_galera_cluster`.
+
+<img width="688" height="392" alt="image" src="https://github.com/user-attachments/assets/029825c1-4fe1-41f8-8a49-d7346b692a0a" />
+
+
+### Prueba 3: Asignación de IP Virtual (VIP) en Keepalived
+* **Propósito:** Validar que el nodo Master de presentación sostiene la IP Virtual de la red.
+* **Comando:**
+  ```powershell
+  docker exec -it distributed-three-tier-presentation-lb-master-1 ip addr show eth0
+  ```
+* **Resultado Esperado:** Presencia del bloque de red con la IP Virtual asignada en la interfaz `eth0`.
+* **Monitoreo en Nagios:** `Hosts` $\rightarrow$ `presentation-lb-master`.
+
+<img width="618" height="353" alt="image" src="https://github.com/user-attachments/assets/fb65647e-b85f-4125-842f-97dab07e5c37" />
+
+
+### Prueba 4: Rotación Round-Robin en Capa Web
+* **Propósito:** Verificar la distribución equitativa de peticiones entre los nodos Nginx (`web1`, `web2`, `web3`).
+* **Comando:**
+  ```powershell
+  for ($i=1; $i -le 6; $i++) { (curl.exe -sI http://localhost/).Headers | Select-String "X-Web-Node" }
+  ```
+* **Resultado Esperado:** Las respuestas alternan de forma secuencial entre los nodos web.
+* **Monitoreo en Nagios:** `Services` $\rightarrow$ `check_web_nodes_health`.
+
+<img width="839" height="474" alt="image" src="https://github.com/user-attachments/assets/625abd3b-cd6a-4d64-904c-39dcbbdfd328" />
+
+
+### Prueba 5: Replicación Multi-Maestro en SQL
+* **Propósito:** Validar la consistencia inmediata de escrituras y lecturas cruzadas en Galera DB.
+* **Comando:**
+  ```powershell
+  docker exec -it distributed-three-tier-galera1-1 mysql -u catalog_user -p'catalog_pass' catalog_db -e "INSERT INTO products (name, price) VALUES ('Producto-Test', 150);"
+  docker exec -it distributed-three-tier-galera3-1 mysql -u catalog_user -p'catalog_pass' catalog_db -e "SELECT * FROM products WHERE name='Producto-Test';"
+  ```
+* **Resultado Esperado:** El registro insertado en `galera1` se consulta exitosamente en `galera3`.
+* **Monitoreo en Nagios:** `Services` $\rightarrow$ `check_galera_cluster`.
+
+<img width="850" height="402" alt="image" src="https://github.com/user-attachments/assets/17b293fb-bdf3-4b45-88e7-27fb8e251c7b" />
+
+
+### Prueba 6: Comportamiento Hit/Miss en Caché (Redis)
+* **Propósito:** Confirmar que la API utiliza Redis para reducir la carga hacia la base de datos SQL.
+* **Comando:**
+  ```powershell
+  curl.exe -i http://localhost/api/products/cheapest
+  curl.exe -i http://localhost/api/products/cheapest
+  ```
+* **Resultado Esperado:** La primera petición responde con `cache miss` y la segunda con `cache hit`.
+* **Monitoreo en Nagios:** `Services` $\rightarrow$ `check_redis_cache`.
+
+<img width="857" height="483" alt="image" src="https://github.com/user-attachments/assets/277d91b0-34c4-494a-bcfc-336d493cb90a" />
+
+
+## FASE 2: Pruebas de Rendimiento (Performance Tests)
+
+### Prueba 7: Smoke Test (Prueba de Humo)
+* **Propósito:** Validar el camino básico de ejecución bajo una carga mínima.
+* **Comando:**
+  ```powershell
+  docker run --rm --net=host httpd:alpine ab -n 50 -c 2 http://host.docker.internal/api/products/cheapest
+  ```
+* **Resultado Esperado:** 0% de peticiones fallidas y latencia promedio baja (<50 ms).
+* **Monitoreo en Nagios:** `Tactical Overview` (Sin alertas).
+
+<img width="864" height="554" alt="image" src="https://github.com/user-attachments/assets/50d8db0b-5bed-44c7-bc69-c5aa6881e8db" />
+
+
+### Prueba 8: Load Test (Prueba de Carga Estándar)
+* **Propósito:** Medir la latencia y rendimiento bajo concurrencia normal sostenida.
+* **Comando:**
+  ```powershell
+  docker run --rm --net=host httpd:alpine ab -n 1000 -c 50 http://host.docker.internal/api/products/cheapest
+  ```
+* **Resultado Esperado:** Disponibilidad del 100% (0 fallos) y throughput constante (>1000 req/sec).
+* **Monitoreo en Nagios:** `Services` $\rightarrow$ `check_http_application_api`.
+
+<img width="856" height="480" alt="image" src="https://github.com/user-attachments/assets/9cb59e64-0f50-402e-8ee7-28685f62f536" />
+
+
+### Prueba 9: Stress Test (Prueba de Estrés / Breakpoint)
+* **Propósito:** Encontrar el límite máximo de peticiones antes de que la infraestructura empiece a fallar.
+* **Comando:**
+  ```powershell
+  docker run --rm --net=host httpd:alpine ab -n 5000 -c 200 http://host.docker.internal/api/products/cheapest
+  ```
+* **Resultado Esperado:** Saturación del pool/sockets (`apr_pollset_poll: timeout expired`) confirmando el punto de quiebre.
+* **Monitoreo en Nagios:** `Service Detail` pasa a `WARNING` o `CRITICAL`.
+
+<img width="862" height="433" alt="image" src="https://github.com/user-attachments/assets/6060693c-e42a-492e-bba7-e7d7f8601210" />
+
+
+### Prueba 10: Spike Test (Prueba de Picos)
+* **Propósito:** Evaluar la capacidad de absorción de HAProxy ante ráfagas repentinas e intensas de tráfico.
+* **Comando:**
+  ```powershell
+  docker run --rm --net=host httpd:alpine ab -n 1000 -c 150 http://host.docker.internal/api/products/cheapest
+  ```
+* **Resultado Esperado:** Absorción del pico sin caídas ni reinicios no planificados de contenedores.
+* **Monitoreo en Nagios:** `Services` $\rightarrow$ `check_http_presentation_lb`.
+
+<img width="871" height="661" alt="image" src="https://github.com/user-attachments/assets/ebbff79e-5181-4458-8313-a783e3b2cebb" />
+
+
+### Prueba 11: Endurance / Soak Test (Prueba de Resistencia)
+* **Propósito:** Detectar fugas de memoria o degradación acumulativa de recursos a lo largo del tiempo.
+* **Comando:**
+  ```powershell
+  docker run --rm --net=host httpd:alpine ab -n 3000 -c 20 http://host.docker.internal/api/products/cheapest
+  ```
+* **Resultado Esperado:** 100% peticiones completadas con exito, 0% fallos y tiempos de respuesta estables.
+* **Monitoreo en Nagios:** `Services` $\rightarrow$ `check_memory_usage`.
+
+<img width="842" height="484" alt="image" src="https://github.com/user-attachments/assets/46f38b3b-7296-4ef9-8b48-b2e8817d25ae" />
+
+
+### Prueba 12: Impacto de Caché (Redis Clear / FLUSHALL)
+* **Propósito:** Comparar el rendimiento de la API con y sin aceleración por caché.
+* **Comandos:**
+  ```powershell
+  docker run --rm --net=host httpd:alpine ab -n 200 -c 10 http://host.docker.internal/api/products/cheapest
+  docker exec -it distributed-three-tier-redis-master-1 redis-cli FLUSHALL
+  docker run --rm --net=host httpd:alpine ab -n 200 -c 10 http://host.docker.internal/api/products/cheapest
+  ```
+* **Resultado Esperado:** Aumento en el tiempo de respuesta posterior al `FLUSHALL` debido a la consulta directa a Galera DB.
+* **Monitoreo en Nagios:** `Services` $\rightarrow$ `check_redis_cache`.
+
+<img width="855" height="479" alt="image" src="https://github.com/user-attachments/assets/91978eb2-bccd-47b2-8904-beb1a60b22e8" />
+
+
+### Prueba 13: Rate Limiting y Protección de API
+* **Propósito:** Evaluar los mecanismos de limitación de tasa o degradación controlada bajo ráfagas concurrentes.
+* **Comando:**
+  ```powershell
+  docker run --rm --net=host httpd:alpine ab -n 500 -c 50 http://host.docker.internal/api/products/cheapest
+  ```
+* **Resultado Esperado:** Respuesta controlada o rechazo seguro de peticiones excesivas.
+* **Monitoreo en Nagios:** `Services` $\rightarrow$ `check_http_presentation_lb`.
+
+<img width="866" height="428" alt="image" src="https://github.com/user-attachments/assets/094b0e10-7519-44a8-95f9-83c927ac2e2e" />
+
+
+## FASE 3: Alta Disponibilidad (HA) y Failover
+
+### Prueba 14: Caída del Balanceador Master de Presentación
+* **Propósito:** Verificar la migración de la VIP externa vía Keepalived al nodo de respaldo.
+* **Comandos:**
+  ```powershell
+  docker stop distributed-three-tier-presentation-lb-master-1
+  curl.exe -i http://localhost/api/products/cheapest
+  docker start distributed-three-tier-presentation-lb-master-1
+  ```
+* **Resultado Esperado:** Respuesta exitosa `200 OK` con traza indicando paso por `presentation-lb-backup`.
+* **Monitoreo en Nagios:** `Hosts` $\rightarrow$ `presentation-lb-master` en estado `DOWN`.
+
+<img width="857" height="474" alt="image" src="https://github.com/user-attachments/assets/553552f1-2a44-44a2-9538-55256da8b5b9" />
+
+
+### Prueba 15: Fallo del Script Check en Keepalived
+* **Propósito:** Probar que si el proceso HAProxy cae, Keepalived cede la VIP automáticamente al reducir prioridad.
+* **Comandos:**
+  ```powershell
+  docker exec -it distributed-three-tier-presentation-lb-master-1 pkill haproxy
+  curl.exe -i http://localhost/api/products/cheapest
+  docker start distributed-three-tier-presentation-lb-master-1
+  ```
+* **Resultado Esperado:** Conmutación automática del tráfico al nodo secundario sin interrupción de servicio.
+* **Monitoreo en Nagios:** Alerta sobre proceso HAProxy.
+
+<img width="812" height="464" alt="image" src="https://github.com/user-attachments/assets/ca1e9d5b-8e5f-4f69-845b-ce2da8682284" />
+
+
+### Prueba 16: Recuperación del Balanceador Master (Failback)
+* **Propósito:** Garantizar la reincorporación limpia del nodo primario sin generar fluctuaciones de red.
+* **Comandos:**
+  ```powershell
+  docker start distributed-three-tier-presentation-lb-master-1
+  curl.exe -i http://localhost/api/products/cheapest
+  ```
+* **Resultado Esperado:** El nodo recupera el rol de Master de forma transparente.
+* **Monitoreo en Nagios:** `Hosts` $\rightarrow$ Vuelve a estado `UP`.
+
+<img width="870" height="435" alt="image" src="https://github.com/user-attachments/assets/23b4d81e-ea96-4b9a-83d3-73264bfca6f6" />
+
+
+### Prueba 17: Caída del Balanceador Master de Aplicación (API LB)
+* **Propósito:** Probar la alta disponibilidad del balanceador de carga interno de la API.
+* **Comandos:**
+  ```powershell
+  docker stop distributed-three-tier-application-lb-master-1
+  curl.exe -i http://localhost/api/products/cheapest
+  docker start distributed-three-tier-application-lb-master-1
+  ```
+* **Resultado Esperado:** Transferencia inmediata de peticiones a `application-lb-backup`.
+* **Monitoreo en Nagios:** `Hosts` $\rightarrow$ `application-lb-master` en `DOWN`.
+
+<img width="864" height="438" alt="image" src="https://github.com/user-attachments/assets/08c59781-ed46-4418-b96b-872b59ed9a78" />
+
+
+### Prueba 18: Caída Total de Balanceadores de una Capa (Prueba Negativa)
+* **Propósito:** Confirmar la interrupción total controlada cuando caen ambos balanceadores de una capa.
+* **Comandos:**
+  ```powershell
+  docker stop distributed-three-tier-presentation-lb-master-1 distributed-three-tier-presentation-lb-backup-1
+  curl.exe -i http://localhost/api/products/cheapest
+  docker start distributed-three-tier-presentation-lb-master-1 distributed-three-tier-presentation-lb-backup-1
+  ```
+* **Resultado Esperado:** Interrupción completa del servicio (Outage) y recuperación al reiniciar los contenedores.
+* **Monitoreo en Nagios:** `Tactical Overview` en estado de Alerta Crítica Global.
+
+<img width="867" height="444" alt="image" src="https://github.com/user-attachments/assets/85787c4f-4995-4b15-ae34-37f9c1122f79" />
+
+
+### Prueba 19: Caída de 1 Nodo Web (`web1`)
+* **Propósito:** Validar el aislamiento inmediato de nodos caídos en la capa web Nginx.
+* **Comandos:**
+  ```powershell
+  docker stop distributed-three-tier-web1-1
+  curl.exe -i -s http://localhost/api/products/cheapest | Select-String "x-request-trace"
+  docker start distributed-three-tier-web1-1
+  ```
+* **Resultado Esperado:** HAProxy redistribuye el tráfico únicamente hacia `web2` y `web3`.
+* **Monitoreo en Nagios:** `Services` $\rightarrow$ `check_web_nodes_health` en `WARNING`.
+
+<img width="864" height="446" alt="image" src="https://github.com/user-attachments/assets/f3d6c902-14aa-41ad-8fe1-a7eacff12fca" />
+
+
+### Prueba 20: Caída de 2 Nodos Web (`web1` y `web2`)
+* **Propósito:** Probar la capacidad reducida de respuesta sirviendo tráfico con un solo nodo activo.
+* **Comandos:**
+  ```powershell
+  docker stop distributed-three-tier-web1-1 distributed-three-tier-web2-1
+  curl.exe -i http://localhost/api/products/cheapest
+  docker start distributed-three-tier-web1-1 distributed-three-tier-web2-1
+  ```
+* **Resultado Esperado:** El servicio se mantiene en línea procesando solicitudes exclusivamente mediante `web3`.
+* **Monitoreo en Nagios:** `Services` $\rightarrow$ `check_web_nodes_health` en `WARNING`/`CRITICAL`.
+
+<img width="868" height="655" alt="image" src="https://github.com/user-attachments/assets/9b035fe9-3b35-41c3-ba98-e55b3bdf9a67" />
+
+
+### Prueba 21: Caída de 1 Nodo de API (`app1`)
+* **Propósito:** Probar la tolerancia a fallos en los servidores de lógica de negocio (Node.js).
+* **Comandos:**
+  ```powershell
+  docker stop distributed-three-tier-app1-1
+  curl.exe -i http://localhost/api/products/cheapest
+  docker start distributed-three-tier-app1-1
+  ```
+* **Resultado Esperado:** Reenrutamiento de las consultas de la API hacia `app2` y `app3`.
+* **Monitoreo en Nagios:** `Services` $\rightarrow$ `check_app_nodes_health` pasa a `WARNING`.
+
+<img width="843" height="468" alt="image" src="https://github.com/user-attachments/assets/3347c62a-f40b-451c-a726-633b473394a4" />
+
+
+### Prueba 22: Caída de Nodo Galera DB Secundario (`galera2`)
+* **Propósito:** Confirmar que la pérdida de un nodo de base de datos no afecta el quórum del clúster.
+* **Comandos:**
+  ```powershell
+  docker stop distributed-three-tier-galera2-1
+  docker exec -it distributed-three-tier-galera1-1 mysql -u root -p'secret' -e "SHOW GLOBAL STATUS LIKE 'wsrep_cluster_size';"
+  docker start distributed-three-tier-galera2-1
+  ```
+* **Resultado Esperado:** El clúster se mantiene operativo con 2 de 3 nodos (`wsrep_cluster_size` = 2).
+* **Monitoreo en Nagios:** `Services` $\rightarrow$ `check_galera_cluster`.
+
+<img width="866" height="505" alt="image" src="https://github.com/user-attachments/assets/1577bc4b-52eb-47dd-8cd7-cae9fff94fdc" />
+
+
+### Prueba 23: Caída de Nodo Galera DB Primario (`galera1`)
+* **Propósito:** Validar que la aplicación no posee dependencia directa a `galera1` como punto único de fallo (SPOF).
+* **Comandos:**
+  ```powershell
+  docker stop distributed-three-tier-galera1-1
+  curl.exe -i http://localhost/api/products/cheapest
+  docker start distributed-three-tier-galera1-1
+  ```
+* **Resultado Esperado:** ProxySQL redirecciona las consultas de base de datos hacia los nodos Galera vivos.
+* **Monitoreo en Nagios:** `Services` $\rightarrow$ `check_galera_cluster`.
+
+<img width="869" height="518" alt="image" src="https://github.com/user-attachments/assets/1efd1f48-1a38-45cb-9608-fd5317bdd83e" />
+
+
+## FASE 4: Ingeniería de Caos (Chaos Engineering)
+
+### Prueba 24: Inyección de Caos con Chaos Monkey
+* **Propósito:** Provocar apagados y pausas aleatorias en contenedores durante la ejecución de tráfico.
+* **Ubicación:** `resilience-lab/chaosmonkey/chaosmonkey.py`
+* **Código:**
+  ```python
+  import time, random, docker
+
+  client = docker.from_env()
+  TARGETS = [
+      "distributed-three-tier-web1-1",
+      "distributed-three-tier-web2-1",
+      "distributed-three-tier-app1-1",
+      "distributed-three-tier-app2-1",
+      "distributed-three-tier-galera2-1"
+  ]
+
+  while True:
+      target = random.choice(TARGETS)
+      try:
+          c = client.containers.get(target)
+          print(f"[CAOS] Deteniendo {target}")
+          c.stop()
+          time.sleep(10)
+          print(f"[RESCATE] Iniciando {target}")
+          c.start()
+      except Exception as e:
+          print(f"Error: {e}")
+      time.sleep(15)
+  ```
+* **Ejecución:**
+  ```powershell
+  python resilience-lab/chaosmonkey/chaosmonkey.py
+  ```
+* **Resultado Esperado:** Ciclo automatizado de fallos y recuperaciones con continuidad de servicio.
+
+### Prueba 25: Inyección de Latencia de Red Artificial
+* **Propósito:** Simular lentitud de red en un servicio específico utilizando Pumba.
+* **Comando:**
+  ```powershell
+  docker run --rm -v /var/run/docker.sock:/var/run/docker.sock gaiaadm/pumba netem --duration 1m delay --time 300 distributed-three-tier-app1-1
+  ```
+* **Resultado Esperado:** Inyección de 300 ms de latencia extra en el contenedor `app1`.
+* **Monitoreo en Nagios:** Incremento en tiempos de respuesta de la API.
+
+### Prueba 26: Saturación Extrema de CPU
+* **Propósito:** Evaluar el comportamiento del balanceador frente a un nodo con CPU saturada.
+* **Comando:**
+  ```powershell
+  docker exec -it distributed-three-tier-app1-1 sh -c "apt-get update && apt-get install -y stress-ng && stress-ng --cpu 2 --timeout 30s"
+  ```
+* **Resultado Esperado:** Consumo de CPU al 100% en `app1` durante 30 segundos sin caída del servicio global.
+* **Monitoreo en Nagios:** Alerta de CPU en nodo de aplicación.
+
+### Prueba 27: Degradación Elegante por Caída de Redis
+* **Propósito:** Comprobar que la pérdida de la memoria caché no detiene la aplicación totalmente.
+* **Comandos:**
+  ```powershell
+  docker stop distributed-three-tier-redis-master-1
+  curl.exe -i http://localhost/api/products/cheapest
+  docker start distributed-three-tier-redis-master-1
+  ```
+* **Resultado Esperado:** La aplicación responde más lento al consultar directamente a SQL, pero no arroja `HTTP 500`.
+* **Monitoreo en Nagios:** `Services` $\rightarrow$ `check_redis_cache` en `CRITICAL`.
+
+### Prueba 28: Fallos Compuestos
+* **Propósito:** Evaluar la resiliencia ejecutando carga, caída de nodos y vaciado de caché al mismo tiempo.
+* **Comando Terminal 1:**
+  ```powershell
+  docker run --rm --net=host httpd:alpine ab -n 1000 -c 20 http://host.docker.internal/api/products/cheapest
+  ```
+* **Comando Terminal 2 (Durante la carga):**
+  ```powershell
+  docker stop distributed-three-tier-app2-1
+  docker exec -it distributed-three-tier-redis-master-1 redis-cli FLUSHALL
+  ```
+* **Resultado Esperado:** El clúster absorbe la combinación de fallos sin colapsar.
+
+### Prueba 29: Reboot en Frío y Secuencia de Arranque
+* **Propósito:** Validar que el clúster se levanta correctamente tras un apagado completo.
+* **Comandos:**
+  ```powershell
+  docker-compose down
+  docker-compose up -d
+  ```
+* **Resultado Esperado:** Restablecimiento automático de dependencias en el orden adecuado.
+* **Monitoreo en Nagios:** Todos los servicios regresan a estado `OK`.
+
+---
+
+## FASE 5: Observabilidad y Telemetría
+
+### Prueba 30: Validación de Métricas y Tiempos de Detección (MTTD / MTTR)
+* **Propósito:** Medir el Tiempo Medio de Detección (MTTD) y Recuperación (MTTR) en Nagios (`http://localhost:8080`).
+* **Procedimiento:**
+  1. Detener un contenedor: `docker stop distributed-three-tier-web1-1`. Cronometrar los segundos hasta que Nagios cambie a `CRITICAL` (**MTTD**).
+  2. Enceder el contenedor: `docker start distributed-three-tier-web1-1`. Cronometrar los segundos hasta que regrese a `OK` (**MTTR**).
+* **Resultado Esperado:** Registro documentado de los tiempos de reacción del sistema de monitoreo.
+* **Monitoreo en Nagios:** `State History` y `Notifications`.
+
+
+
 <h1>31. Conclusión</h1>
 <p>Durante este proyecto se trabajó con una arquitectura distribuida de tres capas utilizando diferentes herramientas para mejorar su disponibilidad y tolerancia a fallos.</p>
 <p>Docker Desktop permitió ejecutar y administrar los diferentes servicios mediante contenedores, mientras que Visual Studio Code se utilizó para revisar la estructura del proyecto y realizar las modificaciones necesarias. La terminal y PowerShell permitieron ejecutar comandos, iniciar los servicios, revisar su estado y realizar las diferentes pruebas.</p>
