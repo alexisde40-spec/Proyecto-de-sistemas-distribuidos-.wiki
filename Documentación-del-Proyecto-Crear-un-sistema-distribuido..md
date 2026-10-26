@@ -621,7 +621,9 @@ galera3
 </ul>
 <h3>Evidencia</h3>
 <blockquote>
-<p><strong>Pendiente: colocar aquí las capturas de la prueba de carga.</strong></p>
+<p><strong>
+<img width="1286" height="412" alt="Captura de pantalla 2026-10-25 225443" src="https://github.com/user-attachments/assets/cc22e52c-a323-46ff-8f38-f2ae6bf1ada0" />
+</strong></p>
 </blockquote>
 <hr>
 <h1>25. Prueba de caída de la capa Web</h1>
