@@ -2,1175 +2,970 @@
 
 ## 1. Introducción
 
-En este proyecto se trabajó con una arquitectura de sistema distribuido de tres capas, con el objetivo de ejecutar el proyecto proporcionado por el profesor y realizar diferentes mejoras para aumentar su disponibilidad, tolerancia a fallos y capacidad de recuperación.
+En este proyecto trabajamos con una arquitectura de sistema distribuido de tres capas. El objetivo fue ejecutar el proyecto proporcionado por el profesor y mejorar su arquitectura para aumentar la disponibilidad, la tolerancia a fallos y la capacidad de recuperación de sus diferentes componentes.
 
-El trabajo se realizó tomando como referencia el archivo `ToDo.md`, donde se encuentran las actividades y mejoras que deben implementarse en los diferentes componentes de la arquitectura.
+Para realizar el trabajo tomamos como referencia el archivo `ToDo.md`, que contiene las mejoras solicitadas para los componentes de la infraestructura.
 
-Los principales componentes trabajados fueron:
+Los principales puntos que se trabajaron fueron:
 
 - **MongoDB:** punto 2.1 del `ToDo.md`.
 - **Redis:** puntos 2.2 y 2.3 del `ToDo.md`.
 - **GaleraDB:** todo el punto 3 del `ToDo.md`.
 
-Además de realizar las modificaciones de configuración, se prepararon diferentes pruebas para comprobar el comportamiento del sistema cuando alguno de sus nodos deja de estar disponible.
+Además de realizar las modificaciones de configuración, se prepararon pruebas para comprobar cómo responde el sistema cuando uno o varios nodos dejan de estar disponibles.
 
-La documentación está organizada de la siguiente manera:
-
-1. Herramientas utilizadas.
-2. Preparación del entorno.
-3. Ejecución inicial del proyecto.
-4. Revisión del archivo `ToDo.md`.
-5. Mejoras realizadas en MongoDB.
-6. Mejoras realizadas en Redis.
-7. Persistencia de Redis.
-8. Mejoras realizadas en GaleraDB.
-9. Implementación de ProxySQL.
-10. Configuración de lectura y escritura.
-11. Configuración del pool de conexiones.
-12. Ejecución de la arquitectura modificada.
-13. Diagrama de la arquitectura.
-14. Pruebas de tolerancia a fallos.
-15. Resultados de las pruebas.
-16. Conclusión.
+La documentación explica las herramientas utilizadas, la preparación del entorno, las modificaciones realizadas y los espacios donde posteriormente se agregarán el diagrama de arquitectura y las evidencias de las pruebas.
 
 ---
 
-# 2. Herramientas utilizadas
+## 2. Herramientas utilizadas
 
-Para desarrollar, modificar, ejecutar y probar el proyecto se utilizaron diferentes herramientas. Cada una cumplió una función específica durante el desarrollo.
+Para desarrollar y probar el proyecto utilizamos diferentes herramientas. Cada una cumplió una función específica durante el trabajo.
 
-## 2.1 Docker Desktop
+### 2.1 Docker Desktop
 
-Para ejecutar el sistema distribuido se utilizó **Docker Desktop**, ya que permite crear, iniciar, detener y administrar los diferentes contenedores que forman parte de la arquitectura.
+Utilizamos Docker Desktop para ejecutar y administrar los contenedores que forman parte del sistema distribuido.
 
-Docker fue una de las herramientas principales del proyecto debido a que los diferentes servicios de la aplicación se ejecutan mediante contenedores.
+Esta herramienta permitió visualizar los servicios, comprobar su estado y detener determinados contenedores durante las pruebas de tolerancia a fallos.
 
-Durante el desarrollo se utilizó Docker Desktop para:
+Entre las tareas realizadas con Docker se encuentran:
 
-- Ejecutar los servicios del sistema.
-- Comprobar el estado de los contenedores.
-- Iniciar y detener servicios.
-- Revisar los logs de los contenedores.
-- Comprobar que los diferentes componentes estuvieran funcionando.
-- Simular la caída de determinados nodos durante las pruebas.
+- Ejecutar los servicios del proyecto.
+- Comprobar qué contenedores estaban activos.
+- Revisar el estado de los servicios.
+- Consultar los registros de ejecución.
+- Detener nodos para simular fallos.
+- Comprobar el comportamiento de los servicios restantes.
 
-También permitió observar de forma visual los contenedores que forman parte de la infraestructura y comprobar cuáles se encontraban activos.
+Docker fue especialmente importante porque los componentes de la arquitectura se ejecutan de manera independiente mediante contenedores.
 
----
+### 2.2 Visual Studio Code
 
-## 2.2 Visual Studio Code
+Utilizamos Visual Studio Code como editor principal para revisar la estructura del repositorio y modificar los archivos de configuración.
 
-Se utilizó **Visual Studio Code** como editor principal para revisar la estructura del proyecto, analizar los archivos de configuración y realizar las modificaciones necesarias.
+Desde este editor trabajamos con los archivos de la aplicación, las configuraciones de las bases de datos y la infraestructura definida en Docker Compose.
 
-Desde Visual Studio Code se trabajó directamente con los archivos relacionados con Docker, MongoDB, Redis, GaleraDB, balanceadores y la aplicación.
+La estructura observada en el proyecto es la siguiente:
 
-Entre las principales carpetas del proyecto se encuentran:
+    distributedsystems/
+    ├── .kilo/
+    ├── application/
+    │   ├── Dockerfile
+    │   ├── index.js
+    │   ├── init-db.js
+    │   └── package.json
+    ├── database/
+    ├── haproxy/
+    ├── keepalived/
+    ├── mongo/
+    ├── nagios/
+    ├── proxysql/
+    ├── redis/
+    ├── resilience-lab/
+    ├── web/
+    ├── .env
+    ├── .gitignore
+    ├── docker
+    ├── docker-compose.yml
+    ├── README.md
+    └── ToDo.md
 
-```text
-application/
-database/
-haproxy/
-keepalived/
-mongo/
-redis/
-nagios/
-resilience-lab/
-web/
-```
+Esta estructura corresponde a las carpetas y archivos visibles en Visual Studio Code.
 
-También se revisaron archivos importantes como:
+Cada carpeta contiene componentes o configuraciones relacionadas con una parte de la infraestructura. Durante el desarrollo revisamos los archivos necesarios para implementar las mejoras solicitadas.
 
-```text
-docker-compose.yml
-docker-compose.mine.yml
-ToDo.md
-```
+### 2.3 Terminal y PowerShell
 
-Visual Studio Code permitió tener una visión general de cómo estaba organizado el proyecto y facilitó la modificación de los diferentes archivos de configuración.
+La terminal se utilizó para ejecutar los comandos necesarios durante la preparación, el despliegue y las pruebas del proyecto.
 
----
-
-## 2.3 Terminal y PowerShell
-
-La terminal se utilizó para ejecutar los diferentes comandos necesarios durante el desarrollo y las pruebas.
-
-Desde la terminal se realizaron tareas como:
+Entre las tareas realizadas se encuentran:
 
 - Clonar el repositorio.
 - Acceder a la carpeta del proyecto.
-- Abrir el proyecto en Visual Studio Code.
-- Levantar los contenedores.
+- Abrir Visual Studio Code.
+- Iniciar los contenedores.
 - Revisar el estado de los servicios.
 - Detener contenedores.
-- Consultar información de los servicios.
-- Realizar pruebas de funcionamiento.
-- Simular la caída de diferentes nodos.
+- Comprobar la conectividad entre equipos.
+- Ejecutar pruebas de funcionamiento.
 
-### Clonar el repositorio
+Para clonar el repositorio utilizamos:
 
-El proyecto se obtuvo mediante Git utilizando:
+    git clone https://github.com/tuxtter/distributedsystems.git
 
-```bash
-git clone https://github.com/tuxtter/distributedsystems.git
-```
+Después accedimos a la carpeta:
 
-Después se ingresó a la carpeta del proyecto:
+    cd distributedsystems
 
-```bash
-cd distributedsystems
-```
+Para abrir el proyecto en Visual Studio Code:
 
-### Abrir el proyecto en Visual Studio Code
+    code .
 
-Para abrir directamente la carpeta del proyecto:
+Para revisar los contenedores activos:
 
-```bash
-code .
-```
+    docker ps --format "table {{.Names}}\t{{.Status}}"
 
-### Comprobar los contenedores
+Para detener un contenedor durante las pruebas:
 
-Para revisar los contenedores que se encuentran ejecutándose:
+    docker stop NOMBRE_DEL_CONTENEDOR
 
-```bash
-docker ps --format "table {{.Names}}\t{{.Status}}"
-```
+### 2.4 Git y GitHub
 
-### Detener un contenedor
-
-Durante las pruebas se utilizó:
-
-```bash
-docker stop NOMBRE_DEL_CONTENEDOR
-```
-
-Este comando permitió detener determinados servicios de forma controlada para comprobar cómo responde el sistema ante la pérdida de un nodo.
-
----
-
-## 2.4 Git y GitHub
-
-Se utilizó **Git** para clonar y administrar el código del proyecto, mientras que **GitHub** se utilizó como plataforma para almacenar el repositorio y documentar el trabajo realizado.
+Utilizamos Git para obtener el repositorio y trabajar con sus archivos. GitHub sirve como plataforma para alojar el proyecto y documentar el desarrollo.
 
 El repositorio base utilizado fue:
 
-```text
 https://github.com/tuxtter/distributedsystems
-```
 
-Git también permite mantener un registro de los cambios realizados durante el desarrollo del proyecto.
+La documentación del proyecto se organizará en la Wiki de GitHub para explicar las herramientas utilizadas, las modificaciones realizadas y las pruebas efectuadas.
 
----
+### 2.5 Archivos importantes del proyecto
 
-## 2.5 Archivos de configuración y documentación
+Durante la revisión de la estructura identificamos los siguientes archivos y directorios:
 
-Durante la revisión del proyecto se utilizaron los archivos de configuración y documentación incluidos en el repositorio.
-
-Uno de los archivos más importantes fue:
-
-```text
-ToDo.md
-```
-
-Este archivo contiene los puntos que debían atenderse para mejorar la arquitectura.
-
-También se revisaron diferentes carpetas y archivos relacionados con los servicios de la infraestructura.
-
-| Carpeta o archivo | Función dentro del proyecto |
+| Archivo o carpeta | Función |
 |---|---|
-| `application/` | Código de la API desarrollada en Node.js y sus archivos de configuración. |
-| `database/` | Scripts SQL relacionados con la base de datos. |
-| `haproxy/` | Configuración de los balanceadores y del enrutamiento de conexiones. |
-| `keepalived/` | Configuración relacionada con la alta disponibilidad de los balanceadores. |
-| `nagios/` | Archivos de configuración para el monitoreo de los servicios. |
-| `resilience-lab/` | Material y herramientas para las pruebas de carga y resiliencia. |
-| `web/` | Archivos del frontend y configuración de Nginx. |
-| `mongo/` | Configuraciones y scripts relacionados con MongoDB. |
-| `redis/` | Configuraciones relacionadas con Redis y Sentinel. |
-| `ToDo.md` | Lista de tareas y mejoras solicitadas para la arquitectura. |
-| `docker-compose.yml` | Definición de servicios y configuración de la infraestructura original. |
-| `docker-compose.mine.yml` | Archivo Compose utilizado para las modificaciones realizadas durante el proyecto. |
+| `application/` | Contiene el código de la API y sus archivos de configuración. |
+| `database/` | Contiene archivos relacionados con la base de datos. |
+| `haproxy/` | Contiene configuraciones de balanceo de carga. |
+| `keepalived/` | Contiene configuraciones relacionadas con la alta disponibilidad. |
+| `mongo/` | Contiene archivos relacionados con la configuración de MongoDB. |
+| `nagios/` | Contiene configuraciones relacionadas con el monitoreo. |
+| `proxysql/` | Contiene archivos de configuración de ProxySQL. |
+| `redis/` | Contiene archivos de configuración de Redis y Sentinel. |
+| `resilience-lab/` | Contiene recursos para las pruebas de carga y resiliencia. |
+| `web/` | Contiene los archivos del frontend y sus configuraciones. |
+| `.env` | Contiene variables de entorno utilizadas por los servicios. |
+| `docker-compose.yml` | Define los servicios que se ejecutan mediante Docker Compose. |
+| `README.md` | Contiene información general del proyecto. |
+| `ToDo.md` | Describe las tareas y mejoras solicitadas. |
 
 ---
 
-# 3. Preparación del entorno
+## 3. Preparación del entorno de desarrollo
 
-Antes de comenzar con las modificaciones se preparó el entorno de trabajo.
+Antes de modificar la arquitectura, preparamos el entorno de trabajo y revisamos la organización del repositorio.
 
-El primer paso fue obtener el repositorio proporcionado por el profesor mediante Git:
+### 3.1 Clonación del repositorio
 
-```bash
-git clone https://github.com/tuxtter/distributedsystems.git
-```
+Primero descargamos el proyecto proporcionado por el profesor desde GitHub:
 
-Después se ingresó al directorio:
+    git clone https://github.com/tuxtter/distributedsystems.git
 
-```bash
-cd distributedsystems
-```
+Después ingresamos a la carpeta del repositorio:
 
-Una vez dentro del proyecto, se abrió en Visual Studio Code:
+    cd distributedsystems
 
-```bash
-code .
-```
+### 3.2 Apertura del proyecto
 
-Desde Visual Studio Code se revisó la estructura de carpetas y archivos para identificar los diferentes componentes de la arquitectura.
+Abrimos la carpeta del proyecto en Visual Studio Code:
 
-También se inició Docker Desktop para poder ejecutar los contenedores y observar su estado durante el desarrollo.
+    code .
 
----
+Desde el explorador de archivos revisamos los directorios principales y localizamos los archivos relacionados con Docker, MongoDB, Redis, ProxySQL y la aplicación.
 
-# 4. Ejecución inicial del proyecto
+### 3.3 Inicio de Docker Desktop
 
-Antes de realizar modificaciones, primero se ejecutó el proyecto original para comprobar su funcionamiento y conocer cómo estaba organizada la arquitectura.
+Abrimos Docker Desktop para comprobar que el entorno estuviera preparado para ejecutar los contenedores.
 
-La intención de esta primera ejecución fue verificar que los servicios proporcionados por el profesor funcionaran correctamente antes de comenzar a realizar cambios.
+También utilizamos su interfaz para observar el estado de los servicios durante el desarrollo.
 
-Para levantar los servicios se utilizó Docker Compose:
+### 3.4 Revisión del archivo ToDo.md
 
-```bash
-docker compose up -d
-```
+Antes de comenzar con las modificaciones, revisamos el archivo `ToDo.md` para identificar los requisitos del proyecto.
 
-Después se comprobó el estado de los contenedores:
+Esta revisión permitió organizar el trabajo de acuerdo con los puntos solicitados por el profesor:
 
-```bash
-docker ps --format "table {{.Names}}\t{{.Status}}"
-```
+- MongoDB: punto 2.1.
+- Redis: puntos 2.2 y 2.3.
+- GaleraDB: todo el punto 3.
 
-También se utilizó Docker Desktop para comprobar visualmente los contenedores que estaban activos.
-
-Esta primera ejecución permitió identificar los diferentes componentes del sistema y comprender la relación entre las capas de la arquitectura.
+A partir de estos requisitos se identificaron los componentes que debían modificarse y los archivos de configuración relacionados con cada uno.
 
 ---
 
-# 5. Revisión del archivo `ToDo.md`
+## 4. Ejecución inicial del proyecto
 
-Después de comprobar el funcionamiento inicial del proyecto, se revisó el archivo `ToDo.md`.
+Antes de realizar las mejoras, el primer paso fue ejecutar el proyecto en Docker para comprobar su funcionamiento inicial.
 
-Este archivo contiene los puntos que debían implementarse para mejorar la arquitectura.
+El archivo de orquestación que aparece en nuestro repositorio es `docker-compose.yml`.
 
-Los principales cambios solicitados fueron:
+Para iniciar los servicios utilizamos:
 
-### MongoDB
+    docker compose up -d
 
-- Punto **2.1**.
+El parámetro `-d` permite ejecutar los contenedores en segundo plano.
 
-### Redis
+Después comprobamos el estado de los servicios mediante:
 
-- Punto **2.2**.
-- Punto **2.3**.
+    docker ps --format "table {{.Names}}\t{{.Status}}"
 
-### GaleraDB
+Esta comprobación permitió revisar qué contenedores estaban activos antes de comenzar las modificaciones.
 
-- Todo el **punto 3**.
-
-A partir de estos requisitos se realizaron las modificaciones necesarias en los archivos de configuración y en `docker-compose.mine.yml`.
+También utilizamos Docker Desktop para observar los servicios y familiarizarnos con la arquitectura original.
 
 ---
 
-# 6. Mejoras realizadas en MongoDB
+## 5. Mejoras solicitadas en el ToDo.md
 
-## 6.1 Objetivo
+Una vez revisada la arquitectura original, comenzamos a trabajar en las mejoras solicitadas por el profesor.
 
-El objetivo del punto **2.1** fue mejorar la disponibilidad de MongoDB y evitar que una sola instancia se convierta en un punto único de fallo.
+El objetivo fue mejorar la disponibilidad de los servicios y reducir la dependencia de un único nodo.
 
-Para esto se implementó un **Replica Set de MongoDB compuesto por tres nodos**.
+Los cambios se organizaron en tres bloques principales.
 
-Los nodos utilizados fueron:
+### 5.1 MongoDB — Punto 2.1
 
-```text
-mongodb1
-mongodb2
-mongodb3
-```
+Se trabajó en la configuración de un Replica Set con tres nodos para mejorar la disponibilidad de la base de datos.
 
-El Replica Set fue denominado:
+### 5.2 Redis — Puntos 2.2 y 2.3
 
-```text
-rs0
-```
+Se trabajó en la replicación, la supervisión de los nodos mediante Redis Sentinel y los mecanismos de persistencia de datos.
 
----
+### 5.3 GaleraDB — Punto 3
 
-## 6.2 Configuración del Replica Set
+Se trabajó en la incorporación de ProxySQL, la administración de conexiones, la separación de operaciones de lectura y escritura y la configuración del pool de conexiones.
 
-La arquitectura de MongoDB quedó organizada de la siguiente manera:
-
-```text
-                MongoDB Replica Set
-                       rs0
-                        |
-        +---------------+---------------+
-        |               |               |
-        v               v               v
-    mongodb1        mongodb2        mongodb3
-     Primary        Secondary       Secondary
-```
-
-El nodo que actúa como `Primary` puede cambiar dependiendo del estado del Replica Set.
-
-Los otros nodos mantienen una copia de los datos y participan en el funcionamiento del conjunto.
+Las siguientes secciones describen las mejoras implementadas.
 
 ---
 
-## 6.3 Archivo de autenticación
+## 6. Mejoras realizadas en MongoDB
 
-Para permitir la comunicación segura entre los miembros del Replica Set se creó:
+### 6.1 Objetivo
 
-```text
-mongo/keyfile
-```
+El objetivo del punto 2.1 fue mejorar la disponibilidad de MongoDB y evitar que una única instancia representara un punto único de fallo.
 
-Este archivo se utiliza como mecanismo de autenticación entre los nodos de MongoDB.
+Para ello se configuró un Replica Set compuesto por tres nodos:
 
-También se establecieron permisos restringidos sobre el archivo.
+- `mongodb1`
+- `mongodb2`
+- `mongodb3`
+
+El conjunto se identificó con el nombre `rs0`.
+
+### 6.2 Funcionamiento del Replica Set
+
+Un Replica Set permite que varios nodos de MongoDB mantengan copias de los datos y participen en un mecanismo de elección del nodo primario.
+
+De forma simplificada, la arquitectura se representa así:
+
+    MongoDB Replica Set: rs0
+
+             mongodb1
+                 |
+        +--------+--------+
+        |                 |
+        v                 v
+    mongodb2          mongodb3
+
+En condiciones normales, uno de los nodos actúa como primario y los otros participan como secundarios.
+
+Si el primario deja de estar disponible, los miembros restantes pueden elegir un nuevo primario cuando se cumplen las condiciones necesarias para la elección.
+
+### 6.3 Archivo de autenticación
+
+Para permitir la autenticación entre los miembros del Replica Set se utilizó un archivo denominado:
+
+    mongo/keyfile
+
+Este archivo se emplea como mecanismo de autenticación interna entre los nodos.
+
+Es importante mantener sus permisos restringidos para evitar que usuarios no autorizados puedan acceder a su contenido.
+
+### 6.4 Script de inicialización
+
+Para automatizar la inicialización del Replica Set se preparó el archivo:
+
+    mongo/rs-init.sh
+
+El propósito de este script es configurar el Replica Set `rs0` y registrar los nodos que forman parte del conjunto.
+
+De esta forma se facilita la inicialización de MongoDB dentro de la infraestructura.
+
+### 6.5 Configuración de los contenedores
+
+Los servicios de MongoDB se integraron en la configuración de Docker Compose.
+
+Los tres nodos utilizados son:
+
+    mongodb1
+    mongodb2
+    mongodb3
+
+La definición de estos servicios debe encontrarse en el archivo `docker-compose.yml` utilizado para levantar la arquitectura.
+
+### 6.6 Conexión desde la aplicación
+
+También se trabajó en la conexión de la aplicación con MongoDB para que el cliente pudiera conocer varios miembros del Replica Set.
+
+La URI de conexión multi-seed utilizada como referencia es:
+
+    mongodb://mongodb1:27017,mongodb2:27017,mongodb3:27017/db
+
+La configuración de la aplicación se relaciona con archivos como:
+
+    application/index.js
+    application/.env
+
+La URI definitiva debe coincidir con los nombres de los servicios, las variables de entorno y la configuración real del entorno Docker.
+
+Al proporcionar varios nodos, el cliente puede descubrir los miembros del Replica Set y localizar al primario.
+
+### 6.7 Beneficio de la mejora
+
+La configuración del Replica Set permite reducir la dependencia de un único nodo.
+
+Sin embargo, la continuidad del servicio depende de que los miembros restantes puedan comunicarse y mantener el quórum necesario para elegir un primario.
+
+Por esta razón, las pruebas de caída de uno o varios nodos son necesarias para comprobar el comportamiento real de la configuración.
 
 ---
 
-## 6.4 Script de inicialización
+## 7. Mejoras realizadas en Redis — Punto 2.2
 
-Para automatizar la creación del Replica Set se creó:
+### 7.1 Objetivo
 
-```text
-mongo/rs-init.sh
-```
+El objetivo fue mejorar la disponibilidad de Redis mediante replicación y supervisión automática.
 
-Este script permite inicializar el Replica Set `rs0` y registrar los diferentes miembros:
+Para ello se configuró una instancia principal y una réplica:
 
-```text
-mongodb1
-mongodb2
-mongodb3
-```
+- `redis-master`
+- `redis-replica`
 
-Esto evita tener que realizar manualmente toda la configuración cada vez que se inicia la infraestructura.
+La instancia principal recibe las operaciones de escritura y la réplica mantiene una copia de los datos mediante el mecanismo de replicación configurado.
 
----
+### 7.2 Configuración de Redis
 
-## 6.5 Configuración en Docker Compose
+El archivo principal de configuración utilizado es:
 
-Los tres nodos de MongoDB fueron configurados dentro de:
+    redis/redis.conf
 
-```text
-docker-compose.mine.yml
-```
+En este archivo se definen los parámetros necesarios para el funcionamiento de Redis y su comunicación con la réplica.
 
-La estructura utilizada es:
+### 7.3 Redis Sentinel
 
-```text
-MongoDB
-│
-├── mongodb1
-├── mongodb2
-└── mongodb3
-```
+Para supervisar el estado de Redis se configuraron tres instancias de Sentinel.
 
-De esta manera Docker puede iniciar los tres nodos dentro de la misma infraestructura.
+Los archivos relacionados son:
 
----
+    redis/sentinel-1.conf
+    redis/sentinel-2.conf
+    redis/sentinel-3.conf
 
-## 6.6 Modificación de la conexión de la aplicación
+Los tres Sentinel supervisan el estado del nodo principal y participan en la detección de fallos.
 
-También fue necesario modificar la conexión utilizada por la aplicación para que no dependiera exclusivamente de un único servidor MongoDB.
+Cuando se cumplen las condiciones de quórum y se detecta una caída del primario, Sentinel puede iniciar un proceso de failover para promover una réplica.
 
-La conexión utiliza varios nodos:
+De forma simplificada, la arquitectura es:
 
-```text
-mongodb://mongodb1:27017,mongodb2:27017,mongodb3:27017/db
-```
-
-Esta configuración se realizó en los archivos relacionados con la aplicación:
-
-```text
-application/index.js
-application/.env
-```
-
-Al proporcionar varios servidores, el cliente de MongoDB puede conocer los diferentes miembros del Replica Set y determinar cuál es el nodo primario disponible.
-
----
-
-# 7. Mejoras realizadas en Redis
-
-## 7.1 Redis — Punto 2.2
-
-El objetivo del punto **2.2** fue mejorar la disponibilidad de Redis mediante replicación y mecanismos de supervisión.
-
-Se configuró una instancia principal:
-
-```text
-redis-master
-```
-
-y una réplica:
-
-```text
-redis-replica
-```
-
-La arquitectura queda de forma simplificada:
-
-```text
-                 Redis
+    Sentinel 1 ----+
                    |
+    Sentinel 2 ----+---- Supervisión de Redis
+                   |
+    Sentinel 3 ----+
+
              redis-master
                    |
                    v
              redis-replica
-```
 
-La réplica mantiene información del nodo principal y permite disponer de otro nodo en caso de que el principal deje de estar disponible.
+La configuración de Sentinel debe coincidir con los nombres de los servicios, los puertos y los parámetros establecidos en Docker Compose.
 
----
+### 7.4 Beneficio de la mejora
 
-## 7.2 Configuración de Redis
+La incorporación de Redis Sentinel permite supervisar el estado del servicio y automatizar el proceso de conmutación por error.
 
-La configuración principal se realizó mediante:
-
-```text
-redis/redis.conf
-```
-
-En este archivo se establecieron los parámetros necesarios para la comunicación entre el nodo principal y su réplica.
+Esto ayuda a mejorar la disponibilidad de Redis, aunque el resultado depende de que la réplica esté correctamente sincronizada y de que Sentinel pueda completar el proceso de failover.
 
 ---
 
-## 7.3 Redis Sentinel
+## 8. Persistencia de Redis — Punto 2.3
 
-También se configuraron tres instancias de Redis Sentinel:
+### 8.1 Objetivo
 
-```text
-redis-sentinel-1
-redis-sentinel-2
-redis-sentinel-3
-```
+Además de mejorar la disponibilidad, era necesario reducir el riesgo de pérdida de datos ante reinicios de Redis.
 
-Los archivos utilizados fueron:
+Para ello se trabajó con los mecanismos de persistencia AOF y RDB.
 
-```text
-redis/sentinel-1.conf
-redis/sentinel-2.conf
-redis/sentinel-3.conf
-```
-
-Los Sentinel supervisan el estado del nodo principal y trabajan mediante un mecanismo de quórum.
-
-La arquitectura puede representarse de forma simplificada:
-
-```text
-             Redis Sentinel
-          /        |        \
-         v         v         v
-    Sentinel 1 Sentinel 2 Sentinel 3
-          \        |        /
-           \       |       /
-            +------v------+
-               redis-master
-                    |
-                    v
-              redis-replica
-```
-
-Si los Sentinel determinan que el nodo principal ha fallado, pueden iniciar el proceso de failover y promover la réplica.
-
----
-
-# 8. Persistencia de Redis — Punto 2.3
-
-Además de la replicación y Sentinel, se configuraron mecanismos de persistencia para reducir el riesgo de pérdida de información.
-
-Los mecanismos utilizados fueron:
-
-- **AOF — Append Only File**
-- **RDB — Redis Database Snapshots**
-
----
-
-## 8.1 AOF
-
-Se habilitó el mecanismo **AOF** en:
-
-```text
-redis/redis.conf
-```
+### 8.2 AOF — Append Only File
 
 AOF permite registrar las operaciones realizadas sobre Redis en un archivo.
 
-Esto proporciona un mecanismo de recuperación de información después de un reinicio o fallo del servicio.
+Este mecanismo ayuda a reconstruir el estado de los datos cuando Redis vuelve a iniciarse.
+
+La configuración correspondiente se encuentra en:
+
+    redis/redis.conf
+
+### 8.3 RDB — Redis Database Snapshots
+
+RDB permite generar snapshots periódicos del estado de la base de datos.
+
+Estos archivos pueden utilizarse para recuperar una versión guardada de los datos.
+
+De forma simplificada, Redis dispone de los siguientes mecanismos:
+
+    Redis
+      |
+      +---- AOF: registro de operaciones
+      |
+      +---- RDB: snapshots periódicos
+
+### 8.4 Beneficio de la mejora
+
+La combinación de AOF y RDB ofrece alternativas para recuperar los datos después de un reinicio.
+
+La cantidad de información que puede recuperarse depende de la configuración de persistencia, la frecuencia de los snapshots y las políticas de escritura de AOF.
 
 ---
 
-## 8.2 RDB
+## 9. Mejoras realizadas en GaleraDB — Punto 3
 
-También se habilitó el mecanismo **RDB**, que permite crear snapshots periódicos del estado de Redis.
+### 9.1 Objetivo
 
-De forma simplificada:
+El objetivo del punto 3 fue mejorar la forma en que la aplicación se conecta al clúster GaleraDB.
 
-```text
-Redis
-  |
-  +----> AOF
-  |
-  +----> RDB
-```
+La arquitectura utiliza tres nodos:
 
-La combinación de AOF y RDB proporciona diferentes mecanismos para recuperar los datos después de un reinicio.
+- `galera1`
+- `galera2`
+- `galera3`
+
+El objetivo es evitar que la aplicación dependa directamente de un único nodo y disponer de un mecanismo centralizado para gestionar las conexiones.
+
+### 9.2 Estructura del clúster
+
+De forma simplificada, GaleraDB está compuesto por tres nodos:
+
+    GaleraDB Cluster
+
+       galera1
+          |
+    +-----+-----+
+    |           |
+    v           v
+  galera2    galera3
+
+Los nodos forman parte de un clúster que mantiene la información sincronizada de acuerdo con la configuración de Galera.
+
+La disponibilidad del clúster depende de su estado, de la comunicación entre los miembros y de las condiciones necesarias para continuar aceptando operaciones.
 
 ---
 
-# 9. Mejoras realizadas en GaleraDB — Punto 3
+## 10. Incorporación de ProxySQL
 
-## 9.1 Objetivo
+### 10.1 ProxySQL como intermediario
 
-El punto 3 del `ToDo.md` está enfocado en mejorar la arquitectura de GaleraDB y evitar que la aplicación dependa directamente de un único nodo.
+Una de las mejoras principales fue incorporar ProxySQL como intermediario entre la aplicación y GaleraDB.
 
-El clúster está compuesto por:
-
-```text
-galera1
-galera2
-galera3
-```
+En lugar de conectarse directamente a un nodo específico, la aplicación utiliza ProxySQL para gestionar las conexiones hacia el clúster.
 
 La estructura general es:
 
-```text
-              GaleraDB Cluster
-                     |
-        +------------+------------+
-        |            |            |
-        v            v            v
-     galera1      galera2      galera3
-```
+    Aplicación Node.js
+           |
+           v
+        ProxySQL
+           |
+     +-----+-----+
+     |     |     |
+     v     v     v
+  galera1 galera2 galera3
+
+### 10.2 Puertos de ProxySQL
+
+Los puertos utilizados habitualmente para esta configuración son:
+
+- `6033`: conexiones de las aplicaciones.
+- `6032`: interfaz administrativa de ProxySQL.
+
+La configuración definitiva debe coincidir con la que se encuentre definida en el archivo de configuración y en Docker Compose.
+
+### 10.3 Archivo de configuración
+
+El archivo relacionado con ProxySQL es:
+
+    proxysql/proxysql.cnf
+
+En él se definen los parámetros necesarios para registrar los servidores de GaleraDB, administrar los grupos de hosts y configurar las reglas de enrutamiento.
+
+### 10.4 Beneficio de la mejora
+
+ProxySQL permite centralizar la administración de las conexiones y facilita el enrutamiento hacia los nodos disponibles.
+
+Su comportamiento ante una caída depende de los monitores, los grupos de hosts y las reglas de configuración definidas.
 
 ---
 
-# 10. ProxySQL
+## 11. Separación de consultas de lectura y escritura
 
-## 10.1 ProxySQL como intermediario
+### 11.1 Objetivo
 
-Una de las principales mejoras realizadas fue incorporar **ProxySQL** entre la aplicación y GaleraDB.
+Otra de las mejoras trabajadas fue separar las consultas de lectura de las operaciones que modifican datos.
 
-La arquitectura pasó a tener la siguiente estructura:
+Esta técnica se conoce como Read/Write Split.
 
-```text
-             Aplicación Node.js
-                     |
-                     v
-                 ProxySQL
-                     |
-          +----------+----------+
-          |          |          |
-          v          v          v
-       galera1    galera2    galera3
-```
+Las consultas de lectura incluyen operaciones como:
 
-ProxySQL funciona como intermediario y administra las conexiones hacia los diferentes nodos de GaleraDB.
+    SELECT
 
----
+Las operaciones de escritura incluyen:
 
-## 10.2 Puertos utilizados
+    INSERT
+    UPDATE
+    DELETE
 
-ProxySQL utiliza principalmente:
+Las reglas de enrutamiento se configuran en ProxySQL mediante el archivo:
 
-```text
-6033 -> conexiones de las aplicaciones
-6032 -> administración de ProxySQL
-```
+    proxysql/proxysql.cnf
 
-La aplicación utiliza ProxySQL como punto de conexión en lugar de depender directamente de un nodo específico.
+### 11.2 Funcionamiento general
 
----
+La idea es que ProxySQL identifique el tipo de consulta y la dirija al grupo de servidores correspondiente.
 
-# 11. Read/Write Split
+De forma simplificada:
 
-Otra de las mejoras realizadas fue configurar reglas para separar las operaciones de lectura y escritura.
+    Aplicación
+        |
+        v
+     ProxySQL
+        |
+        +------ Consultas de escritura
+        |                  |
+        |                  v
+        |          Grupo de escritura
+        |
+        +------ Consultas de lectura
+                           |
+                           v
+                   Grupo de lectura
 
-Las operaciones de lectura incluyen principalmente:
+Las reglas reales deben configurarse de acuerdo con los grupos de hosts y las características del clúster.
 
-```sql
-SELECT
-```
+### 11.3 Beneficio de la mejora
 
-Mientras que las operaciones de escritura incluyen:
+La separación de lecturas y escrituras puede ayudar a distribuir la carga y mejorar el aprovechamiento de los recursos.
 
-```sql
-INSERT
-UPDATE
-DELETE
-```
-
-Las reglas se configuraron en:
-
-```text
-proxysql/proxysql.cnf
-```
-
-La idea general es:
-
-```text
-                  Aplicación
-                       |
-                       v
-                   ProxySQL
-                  /       \
-                 /         \
-                v           v
-           Escrituras     Lecturas
-                |             |
-                v             v
-          Hostgroup       Hostgroup
-           primario       secundario
-```
-
-De esta manera ProxySQL puede distribuir las consultas según el tipo de operación.
+Sin embargo, es importante comprobar que las reglas sean compatibles con la configuración real de GaleraDB y que las consultas que requieren datos actualizados se dirijan al grupo apropiado.
 
 ---
 
-# 12. Pool de conexiones
+## 12. Configuración del pool de conexiones
 
-También se realizaron modificaciones relacionadas con la cantidad de conexiones utilizadas por la aplicación.
+### 12.1 Objetivo
 
-En:
+Para controlar la cantidad de conexiones abiertas por la aplicación, se trabajó en la configuración del pool de conexiones.
 
-```text
-application/index.js
-```
+En el archivo de la aplicación:
 
-se estableció:
+    application/index.js
 
-```javascript
-connectionLimit: 20
-```
+se utilizó el parámetro:
 
-Este parámetro permite limitar el número de conexiones disponibles para cada instancia de la aplicación.
+    connectionLimit: 20
 
-También se ajustó la configuración de conexiones en ProxySQL para evitar una cantidad excesiva de conexiones durante momentos de alta demanda.
+Este valor establece el límite de conexiones del pool de la aplicación cuando el controlador utilizado admite esta opción.
 
-El objetivo es mantener controlado el consumo de recursos y evitar una saturación de las conexiones disponibles.
+### 12.2 Relación con ProxySQL
+
+También es necesario coordinar los límites de conexión de la aplicación con los parámetros establecidos en ProxySQL.
+
+El objetivo es evitar que un número excesivo de conexiones sature los servicios durante momentos de alta demanda.
+
+### 12.3 Beneficio de la mejora
+
+La configuración del pool permite controlar el número de conexiones que utiliza cada instancia de la aplicación.
+
+Esto contribuye a administrar mejor los recursos y a reducir el riesgo de saturación, siempre que los límites estén ajustados de acuerdo con la capacidad de la infraestructura.
 
 ---
 
-# 13. Resumen de las mejoras realizadas
-
-Después de realizar las modificaciones, la arquitectura cuenta con diferentes mecanismos destinados a mejorar la disponibilidad y tolerancia a fallos.
+## 13. Resumen de las mejoras realizadas
 
 | Componente | Mejora | Objetivo |
 |---|---|---|
-| MongoDB | Replica Set de 3 nodos | Evitar depender de un único nodo |
-| MongoDB | `keyfile` | Autenticación entre miembros |
-| MongoDB | `rs-init.sh` | Automatizar la inicialización |
-| MongoDB | Conexión multi-seed | Conocer varios nodos |
-| Redis | Réplica | Mantener una copia de los datos |
-| Redis | Redis Sentinel | Supervisar el servicio |
-| Redis | Failover | Promover una réplica |
-| Redis | AOF | Persistencia de operaciones |
-| Redis | RDB | Snapshots periódicos |
-| GaleraDB | 3 nodos | Mantener un clúster |
-| GaleraDB | ProxySQL | Administrar conexiones |
-| GaleraDB | Read/Write Split | Distribuir las consultas |
-| GaleraDB | Pool de conexiones | Controlar las conexiones |
+| MongoDB | Replica Set de tres nodos | Mejorar la disponibilidad de la base de datos. |
+| MongoDB | Archivo `keyfile` | Permitir la autenticación entre los miembros. |
+| MongoDB | Script `rs-init.sh` | Automatizar la inicialización del Replica Set. |
+| MongoDB | Conexión multi-seed | Permitir que el cliente conozca varios nodos. |
+| Redis | Replicación | Mantener una copia de los datos. |
+| Redis | Sentinel | Supervisar el estado del nodo principal. |
+| Redis | Failover | Facilitar la promoción de una réplica. |
+| Redis | AOF | Registrar operaciones para la recuperación de datos. |
+| Redis | RDB | Crear snapshots periódicos. |
+| GaleraDB | Clúster de tres nodos | Distribuir los datos entre los miembros del clúster. |
+| GaleraDB | ProxySQL | Centralizar la gestión de conexiones. |
+| GaleraDB | Read/Write Split | Separar el enrutamiento de lecturas y escrituras. |
+| Aplicación | Pool de conexiones | Controlar el número de conexiones abiertas. |
 
 ---
 
-# 14. Ejecución de la arquitectura modificada
+## 14. Ejecución de la arquitectura modificada
 
-Después de realizar las modificaciones, se utilizó:
+Una vez realizadas las modificaciones, se debe ejecutar la infraestructura utilizando el archivo `docker-compose.yml` que aparece en el repositorio.
 
-```text
-docker-compose.mine.yml
-```
+Para iniciar los servicios:
 
-para levantar la arquitectura modificada.
+    docker compose up -d
 
-El comando utilizado fue:
+Para comprobar los contenedores:
 
-```bash
-docker compose -f docker-compose.mine.yml up -d
-```
+    docker ps --format "table {{.Names}}\t{{.Status}}"
 
-Después se comprobó el estado de los contenedores:
+Si se necesita consultar los registros de un servicio específico:
 
-```bash
-docker ps --format "table {{.Names}}\t{{.Status}}"
-```
+    docker logs NOMBRE_DEL_CONTENEDOR
 
-También se utilizó Docker Desktop para revisar visualmente los servicios que estaban ejecutándose.
+Estos comandos permiten revisar el estado de la infraestructura y detectar posibles problemas de inicio.
 
-Antes de realizar las pruebas de tolerancia a fallos se verificó que los diferentes servicios estuvieran disponibles.
+Antes de comenzar las pruebas, se debe comprobar que los servicios estén correctamente configurados y que las bases de datos hayan terminado su proceso de inicialización.
 
 ---
 
-# 15. Verificación de los servicios
+## 15. Diagrama de la arquitectura
 
-Una vez levantada la arquitectura modificada, se revisaron los contenedores para confirmar que los diferentes componentes estuvieran funcionando.
+En este apartado se agregará el diagrama general de la arquitectura del sistema distribuido.
 
-Se utilizó:
+**Pendiente: insertar aquí el diagrama de arquitectura.**
 
-```bash
-docker ps
-```
-
-También se revisó el estado mediante Docker Desktop.
-
-La finalidad de esta comprobación fue asegurarse de que la infraestructura estuviera funcionando correctamente antes de comenzar las pruebas de fallos.
-
----
-
-# 16. Diagrama de la arquitectura
-
-En esta sección se colocará el diagrama final de la arquitectura realizado para el proyecto.
-
-> **Pendiente: colocar aquí el diagrama de arquitectura.**
-
-El diagrama deberá mostrar:
+El diagrama deberá mostrar, según corresponda a la configuración implementada:
 
 - Capa de presentación.
-- Balanceadores.
+- Balanceadores de carga.
 - Servidores web.
 - Capa de aplicación.
 - Instancias de la API.
-- MongoDB y sus tres nodos.
-- Redis.
-- Réplica de Redis.
-- Redis Sentinel.
+- Replica Set de MongoDB.
+- Redis principal y réplica.
+- Instancias de Redis Sentinel.
 - ProxySQL.
-- GaleraDB.
-- Comunicación entre los diferentes componentes.
+- Nodos de GaleraDB.
+- Comunicación entre los componentes.
 
 ---
 
-# 17. Pruebas de tolerancia a fallos
+## 16. Pruebas de tolerancia a fallos
 
-Después de implementar las mejoras se realizarán diferentes pruebas para comprobar si la arquitectura puede continuar funcionando cuando alguno de sus componentes deja de estar disponible.
+Después de implementar las mejoras, se realizarán pruebas para comprobar cómo responde el sistema cuando uno o varios nodos dejan de estar disponibles.
 
-Estas pruebas permitirán comprobar en la práctica si los mecanismos de replicación, failover y balanceo funcionan correctamente.
+El objetivo es comprobar si los mecanismos de replicación, supervisión y enrutamiento permiten mantener operativos los servicios restantes.
 
-La idea principal de las pruebas es detener determinados nodos y comprobar si los servicios restantes son capaces de mantener la aplicación funcionando.
+Los resultados deben registrarse junto con las capturas correspondientes.
 
----
+### 16.1 Prueba de MongoDB: caída de un nodo
 
-# 18. Prueba de MongoDB
+**Escenario**
 
-## 18.1 Caída de un nodo
+Se detendrá uno de los nodos de MongoDB.
 
-### Escenario
+**Objetivo**
 
-Se detendrá uno de los nodos de MongoDB:
+Comprobar si el Replica Set mantiene un primario disponible y si la aplicación puede continuar realizando las operaciones necesarias.
 
-```text
-mongodb1
-```
+**Comando**
 
-El objetivo es comprobar que los otros nodos del Replica Set continúan disponibles.
+    docker stop NOMBRE_REAL_DEL_CONTENEDOR_MONGODB1
 
-Se verificará:
+**Comprobaciones**
 
-- Estado de `mongodb2`.
-- Estado de `mongodb3`.
+- Estado de los nodos restantes.
 - Estado del Replica Set.
+- Disponibilidad del primario.
 - Respuesta de la aplicación.
 - Funcionamiento de la página web.
 
-### Comando utilizado
+**Evidencia**
 
-```bash
-docker stop mongodb1
-```
+Pendiente: agregar las capturas de la prueba.
 
-### Resultado esperado
+### 16.2 Prueba de MongoDB: caída de dos nodos
 
-El sistema debería continuar funcionando utilizando los nodos disponibles, dependiendo del estado y del quórum del Replica Set.
+**Escenario**
 
-### Evidencia
+Se detendrán dos nodos de MongoDB, dejando solamente uno activo.
 
-> **Pendiente: colocar aquí las capturas de la prueba.**
+**Objetivo**
 
----
+Comprobar el comportamiento del Replica Set cuando pierde la mayoría de sus miembros.
 
-# 19. Prueba de caída de dos nodos MongoDB
+**Comandos**
 
-## 19.1 Escenario
+    docker stop NOMBRE_REAL_DEL_CONTENEDOR_MONGODB1
+    docker stop NOMBRE_REAL_DEL_CONTENEDOR_MONGODB2
 
-Para realizar una prueba más exigente se detendrán dos nodos:
+**Consideración técnica**
 
-```text
-mongodb1
-mongodb2
-```
+Un Replica Set de tres miembros normalmente necesita la mayoría de sus votos para elegir un primario. Si solamente queda un miembro disponible, es posible que no pueda elegir un primario y que las operaciones de escritura dejen de estar disponibles.
 
-El nodo restante será:
+Por ello, esta prueba permite comprobar los límites reales de la tolerancia a fallos de MongoDB.
 
-```text
-mongodb3
-```
+**Evidencia**
 
-### Comandos
+Pendiente: agregar las capturas y los resultados obtenidos.
 
-```bash
-docker stop mongodb1
-docker stop mongodb2
-```
+### 16.3 Prueba de Redis: caída del nodo principal
 
-### Objetivo
+**Escenario**
 
-Comprobar cómo responde MongoDB cuando solamente queda un nodo disponible.
+Se detendrá la instancia principal de Redis.
 
-También se comprobará el comportamiento de la aplicación y de la página web.
+**Comando**
 
-### Evidencia
+    docker stop NOMBRE_REAL_DEL_CONTENEDOR_REDIS_MASTER
 
-> **Pendiente: colocar aquí las capturas de la prueba.**
+**Objetivo**
 
----
+Comprobar si Sentinel detecta la caída y promueve la réplica cuando se cumplen las condiciones necesarias.
 
-# 20. Prueba de Redis
+**Comprobaciones**
 
-## 20.1 Caída del nodo principal
+- Estado de los Sentinel.
+- Estado de la réplica.
+- Resultado del failover.
+- Disponibilidad de Redis para la aplicación.
+- Funcionamiento de la página web.
 
-### Escenario
+**Evidencia**
 
-Se detendrá:
+Pendiente: agregar las capturas y los resultados obtenidos.
 
-```text
-redis-master
-```
+### 16.4 Prueba de GaleraDB: caída de un nodo
 
-### Comando
+**Escenario**
 
-```bash
-docker stop redis-master
-```
+Se detendrá uno de los nodos de GaleraDB.
 
-Después se observará el comportamiento de:
+**Comando**
 
-- Redis Sentinel.
-- La réplica.
-- El proceso de failover.
-- La aplicación.
-- La página web.
+    docker stop NOMBRE_REAL_DEL_CONTENEDOR_GALERA1
 
-### Objetivo
+**Objetivo**
 
-Comprobar si Redis Sentinel detecta la caída del nodo principal y realiza el proceso correspondiente para mantener disponible el servicio.
+Comprobar si ProxySQL detecta la indisponibilidad del nodo y dirige las consultas a los miembros disponibles.
 
-### Evidencia
+**Comprobaciones**
 
-> **Pendiente: colocar aquí las capturas y resultados.**
+- Estado de los nodos restantes.
+- Estado de ProxySQL.
+- Respuesta de las consultas.
+- Funcionamiento de la aplicación.
+- Funcionamiento de la página web.
 
----
+**Evidencia**
 
-# 21. Prueba de GaleraDB
+Pendiente: agregar las capturas y los resultados obtenidos.
 
-## 21.1 Caída de un nodo
+### 16.5 Prueba de caída de la capa web
 
-### Escenario
+**Escenario**
 
-Se detendrá uno de los nodos del clúster:
+Se detendrá uno de los servidores web.
 
-```text
-galera1
-```
+**Objetivo**
 
-### Comando
+Comprobar si el balanceador dirige las peticiones a los servidores restantes.
 
-```bash
-docker stop galera1
-```
+**Comando**
 
-### Objetivo
+    docker stop NOMBRE_REAL_DEL_CONTENEDOR_WEB1
 
-Comprobar si ProxySQL puede continuar utilizando los nodos disponibles:
-
-```text
-galera2
-galera3
-```
-
-También se comprobará si la aplicación continúa respondiendo correctamente.
-
-### Evidencia
-
-> **Pendiente: colocar aquí las capturas y resultados.**
-
----
-
-# 22. Pruebas de carga y funcionamiento
-
-Además de las pruebas de caída de nodos, se realizarán pruebas para comprobar que la aplicación continúa respondiendo cuando recibe múltiples solicitudes.
-
-Las pruebas se realizarán desde otro equipo conectado a la misma red local.
-
-La infraestructura estará ubicada en un equipo servidor y otro equipo será utilizado como cliente para generar tráfico.
-
-## 22.1 PC A — Servidor
-
-La PC A será la encargada de ejecutar la infraestructura mediante Docker.
-
-En ella estarán ejecutándose los diferentes contenedores que forman el sistema distribuido.
-
----
-
-## 22.2 PC B — Cliente
-
-La PC B será utilizada para generar peticiones hacia la infraestructura.
-
-Desde este equipo se realizarán las pruebas de carga y se comprobará si la aplicación continúa respondiendo correctamente.
-
----
-
-# 23. Prueba de conectividad entre equipos
-
-Antes de comenzar con las pruebas de carga se comprobará que ambos equipos puedan comunicarse mediante la red local.
-
-En la PC A se puede habilitar la respuesta a solicitudes ICMP mediante PowerShell con permisos de administrador:
-
-```powershell
-New-NetFirewallRule -Name "Allow_Ping" -DisplayName "Permitir Ping" -Protocol ICMPv4 -IcmpType 8 -Action Allow
-```
-
-Posteriormente, desde la PC B se puede comprobar la conectividad mediante:
-
-```powershell
-ping DIRECCION_IP_PC_A
-```
-
-El objetivo es verificar que existe comunicación entre los dos equipos antes de realizar las pruebas.
-
----
-
-# 24. Prueba de carga
-
-Desde la PC B se pueden generar múltiples solicitudes hacia el balanceador de carga de la PC A.
-
-Por ejemplo:
-
-```powershell
-1..50 | ForEach-Object {
-    Start-Job -ScriptBlock {
-        1..20 | ForEach-Object {
-            Invoke-WebRequest -Uri "http://DIRECCION_IP_PC_A/" -UseBasicParsing
-        }
-    }
-}
-```
-
-El objetivo de esta prueba es generar múltiples solicitudes concurrentes y observar el comportamiento de la arquitectura.
-
-Durante la prueba se comprobará:
+**Comprobaciones**
 
 - Respuesta de la página.
-- Código HTTP.
+- Estado del balanceador.
+- Estado de los servidores web restantes.
+- Alertas registradas en Nagios.
+
+**Evidencia**
+
+Pendiente: agregar las capturas de la página funcionando y del monitoreo.
+
+### 16.6 Prueba de caída de la capa de aplicación
+
+**Escenario**
+
+Se detendrá una de las instancias de la API.
+
+**Objetivo**
+
+Comprobar si las otras instancias continúan atendiendo las solicitudes.
+
+**Comando**
+
+    docker stop NOMBRE_REAL_DEL_CONTENEDOR_APP1
+
+**Comprobaciones**
+
+- Respuesta de la API.
+- Estado del balanceador de aplicación.
+- Estado de las instancias restantes.
+- Códigos HTTP obtenidos.
+- Alertas registradas en Nagios.
+
+**Evidencia**
+
+Pendiente: agregar las capturas y los resultados obtenidos.
+
+### 16.7 Prueba de Chaos Engineering
+
+**Escenario**
+
+Se simulará un fallo múltiple deteniendo dos nodos de GaleraDB.
+
+**Objetivo**
+
+Observar cómo responde la infraestructura ante la pérdida simultánea de varios nodos.
+
+**Comandos**
+
+    docker stop NOMBRE_REAL_DEL_CONTENEDOR_GALERA1
+    docker stop NOMBRE_REAL_DEL_CONTENEDOR_GALERA2
+
+**Consideración técnica**
+
+La disponibilidad de GaleraDB depende del estado del clúster y de las condiciones de quórum. Por ello, no se debe asumir que el nodo restante podrá aceptar escrituras sin verificar primero el estado real del clúster.
+
+**Comprobaciones**
+
+- Estado de GaleraDB.
+- Estado de ProxySQL.
+- Alertas de Nagios.
+- Respuesta de la aplicación.
+- Funcionamiento de la página web.
+
+**Evidencia**
+
+Pendiente: agregar las capturas y los resultados obtenidos.
+
+---
+
+## 17. Pruebas de carga
+
+Además de las pruebas de caída de nodos, se realizarán pruebas para observar el comportamiento del sistema cuando recibe múltiples solicitudes.
+
+Para ello se utilizarán dos equipos conectados a la misma red local.
+
+### 17.1 PC A: servidor
+
+La PC A ejecutará la infraestructura mediante Docker Desktop.
+
+En este equipo estarán los contenedores que forman parte del sistema distribuido.
+
+### 17.2 PC B: cliente
+
+La PC B se utilizará para generar solicitudes hacia la infraestructura y comprobar la respuesta de la aplicación.
+
+### 17.3 Comprobación de conectividad
+
+Antes de comenzar, se comprobará que ambos equipos puedan comunicarse mediante la red local.
+
+Desde PowerShell, en la PC A, se puede habilitar la respuesta a solicitudes ICMPv4 mediante una regla de firewall ejecutada con permisos de administrador:
+
+    New-NetFirewallRule -Name "Allow_Ping" -DisplayName "Permitir Ping" -Protocol ICMPv4 -IcmpType 8 -Action Allow
+
+Después, desde la PC B, se comprobará la conectividad:
+
+    ping DIRECCION_IP_PC_A
+
+### 17.4 Generación de solicitudes
+
+Desde PowerShell, en la PC B, se pueden generar múltiples solicitudes hacia la dirección del servidor.
+
+El siguiente ejemplo utiliza una dirección IP de referencia que debe sustituirse por la dirección real del equipo servidor:
+
+    1..50 | ForEach-Object {
+        Start-Job -ScriptBlock {
+            1..20 | ForEach-Object {
+                Invoke-WebRequest -Uri "http://DIRECCION_IP_PC_A/" -UseBasicParsing
+            }
+        }
+    }
+
+Este ejemplo genera trabajos en paralelo para realizar múltiples solicitudes HTTP.
+
+**Nota:** la cantidad de trabajos y solicitudes debe ajustarse a la capacidad de los equipos. También conviene controlar y cerrar los trabajos de PowerShell una vez finalizada la prueba.
+
+### 17.5 Comprobaciones
+
+Durante la prueba se observarán:
+
+- Disponibilidad de la página.
+- Respuestas HTTP.
 - Estado de los contenedores.
-- Uso de recursos.
 - Comportamiento de los balanceadores.
+- Uso de recursos.
 - Comportamiento de las bases de datos.
 
-### Evidencia
+**Evidencia**
 
-> **Pendiente: colocar aquí las capturas de la prueba de carga.**
-
----
-
-# 25. Prueba de caída de la capa Web
-
-También se realizará una prueba sobre la capa de presentación.
-
-Se detendrá uno de los servidores web, por ejemplo:
-
-```text
-web1
-```
-
-Comando:
-
-```bash
-docker stop NOMBRE_DEL_CONTENEDOR_WEB1
-```
-
-Después se comprobará si el balanceador redirige las solicitudes hacia los otros servidores disponibles:
-
-```text
-web2
-web3
-```
-
-### Resultado esperado
-
-La página debería continuar disponible mientras existan otros servidores web funcionando.
-
-### Evidencia
-
-> **Pendiente: colocar aquí la captura de la página funcionando.**
-
-> **Pendiente: colocar aquí la captura de Nagios mostrando el nodo detenido.**
+Pendiente: agregar las capturas de la prueba de carga.
 
 ---
 
-# 26. Prueba de caída de la capa de aplicación
+## 18. Tabla de resultados
 
-Se realizará una prueba similar sobre la capa de aplicación.
+Los resultados de las pruebas se registrarán en la siguiente tabla.
 
-Se detendrá una de las instancias de la API, por ejemplo:
-
-```text
-app1
-```
-
-Después se comprobará si el balanceador de aplicación dirige las solicitudes hacia:
-
-```text
-app2
-app3
-```
-
-### Resultado esperado
-
-La API debería continuar respondiendo mediante las instancias disponibles.
-
-### Evidencia
-
-> **Pendiente: colocar aquí la captura de Nagios.**
-
-> **Pendiente: colocar aquí la evidencia de las respuestas HTTP.**
-
----
-
-# 27. Prueba de caída de GaleraDB
-
-Se detendrá uno de los nodos del clúster:
-
-```text
-galera1
-```
-
-Después se observará el comportamiento de ProxySQL y de los nodos restantes:
-
-```text
-galera2
-galera3
-```
-
-### Resultado esperado
-
-ProxySQL debería detectar la disponibilidad de los nodos restantes y continuar enviando las consultas hacia los servidores disponibles.
-
-### Evidencia
-
-> **Pendiente: colocar aquí la captura de la prueba.**
-
----
-
-# 28. Prueba de Chaos Engineering
-
-Como prueba adicional se realizará una prueba de **Chaos Engineering**, donde se provocará la caída de más de un nodo para observar cómo responde el sistema ante un escenario más crítico.
-
-Por ejemplo, se pueden detener simultáneamente:
-
-```text
-galera1
-galera2
-```
-
-dejando disponible:
-
-```text
-galera3
-```
-
-El objetivo es comprobar el comportamiento de la infraestructura ante una falla múltiple.
-
-Durante esta prueba se observará:
-
-- Estado de los nodos.
-- Alertas de Nagios.
-- Estado de ProxySQL.
-- Respuesta de la aplicación.
-- Respuesta de la página web.
-- Códigos HTTP obtenidos.
-
-### Evidencia
-
-> **Pendiente: colocar aquí las capturas de la prueba de Chaos Engineering.**
-
----
-
-# 29. Resultados de las pruebas
-
-Los resultados de las pruebas se registrarán en la siguiente tabla:
-
-| Prueba | Nodo o servicio detenido | ¿La página continuó funcionando? | Resultado |
+| Prueba | Componente afectado | ¿La página continuó funcionando? | Resultado |
 |---|---|---|---|
-| MongoDB | `mongodb1` | Pendiente | Pendiente |
-| MongoDB | `mongodb1` + `mongodb2` | Pendiente | Pendiente |
-| Redis | `redis-master` | Pendiente | Pendiente |
-| GaleraDB | `galera1` | Pendiente | Pendiente |
-| Web | `web1` | Pendiente | Pendiente |
-| Aplicación | `app1` | Pendiente | Pendiente |
-| Chaos Engineering | `galera1` + `galera2` | Pendiente | Pendiente |
+| Caída de un nodo MongoDB | MongoDB | Pendiente | Pendiente |
+| Caída de dos nodos MongoDB | MongoDB | Pendiente | Pendiente |
+| Caída del principal de Redis | Redis | Pendiente | Pendiente |
+| Caída de un nodo GaleraDB | GaleraDB | Pendiente | Pendiente |
+| Caída de un servidor web | Capa de presentación | Pendiente | Pendiente |
+| Caída de una instancia de la API | Capa de aplicación | Pendiente | Pendiente |
+| Caída simultánea de dos nodos GaleraDB | GaleraDB | Pendiente | Pendiente |
+| Prueba de carga | Arquitectura completa | Pendiente | Pendiente |
 
-En cada prueba se agregarán las evidencias correspondientes y una explicación de lo ocurrido.
-
----
-
-# 30. Evidencias
-
-En esta sección se colocarán las capturas obtenidas durante las diferentes pruebas.
-
-## 30.1 Docker Desktop
-
-> **Pendiente: colocar captura de Docker Desktop mostrando los contenedores.**
+En cada caso se documentará lo que ocurrió realmente, incluyendo las posibles interrupciones, los errores encontrados y la forma en que se recuperó el servicio.
 
 ---
 
-## 30.2 MongoDB
+## 19. Evidencias del proyecto
 
-> **Pendiente: colocar captura del Replica Set.**
+En este apartado se agregarán las capturas obtenidas durante el desarrollo y las pruebas.
+
+### 19.1 Docker Desktop
+
+Pendiente: insertar una captura de Docker Desktop mostrando los contenedores del proyecto.
+
+### 19.2 MongoDB
+
+Pendiente: insertar capturas de los nodos y del estado del Replica Set.
+
+### 19.3 Redis
+
+Pendiente: insertar capturas de Redis, la réplica y Sentinel.
+
+### 19.4 GaleraDB y ProxySQL
+
+Pendiente: insertar capturas de los nodos del clúster y la configuración de ProxySQL.
+
+### 19.5 Nagios
+
+Pendiente: insertar capturas del monitoreo y las alertas generadas durante las pruebas.
+
+### 19.6 Página web
+
+Pendiente: insertar capturas que muestren el funcionamiento de la página durante las pruebas de tolerancia a fallos.
 
 ---
 
-## 30.3 Redis
+## 20. Conclusión
 
-> **Pendiente: colocar captura de Redis y Sentinel.**
+Durante este proyecto trabajamos en la ejecución y mejora de una arquitectura distribuida de tres capas.
 
----
+Para ello utilizamos Docker Desktop para ejecutar y administrar los contenedores, Visual Studio Code para revisar y modificar los archivos del proyecto y la terminal para ejecutar los comandos necesarios durante el desarrollo.
 
-## 30.4 GaleraDB y ProxySQL
+Las mejoras se centraron en los componentes solicitados en el archivo `ToDo.md`.
 
-> **Pendiente: colocar captura de GaleraDB y ProxySQL.**
+En MongoDB se trabajó en la configuración de un Replica Set de tres nodos para mejorar la disponibilidad de la base de datos.
 
----
+En Redis se trabajó en la replicación, la supervisión mediante Sentinel y los mecanismos de persistencia AOF y RDB.
 
-## 30.5 Nagios
+En GaleraDB se incorporó ProxySQL como intermediario entre la aplicación y el clúster. También se trabajó en el enrutamiento de consultas y el control de las conexiones.
 
-> **Pendiente: colocar capturas del monitoreo mediante Nagios.**
+Finalmente, se prepararon diferentes pruebas para comprobar el comportamiento de los servicios cuando uno o varios nodos dejan de estar disponibles.
 
----
-
-## 30.6 Página web
-
-> **Pendiente: colocar capturas de la página funcionando durante las pruebas.**
-
----
-
-# 31. Conclusión
-
-Durante este proyecto se trabajó con una arquitectura distribuida de tres capas utilizando diferentes herramientas para mejorar su disponibilidad y tolerancia a fallos.
-
-Docker Desktop permitió ejecutar y administrar los diferentes servicios mediante contenedores, mientras que Visual Studio Code se utilizó para revisar la estructura del proyecto y realizar las modificaciones necesarias. La terminal y PowerShell permitieron ejecutar comandos, iniciar los servicios, revisar su estado y realizar las diferentes pruebas.
-
-Las mejoras principales se enfocaron en **MongoDB, Redis y GaleraDB**, siguiendo los puntos establecidos en el archivo `ToDo.md`.
-
-En MongoDB se implementó un **Replica Set de tres nodos**, buscando evitar la dependencia de un único nodo y permitir que los miembros del conjunto participen en la elección del nodo primario.
-
-En Redis se configuró una arquitectura con **replicación y Redis Sentinel**, además de mecanismos de persistencia mediante **AOF y RDB**.
-
-En GaleraDB se incorporó **ProxySQL** para gestionar las conexiones entre la aplicación y los diferentes nodos del clúster. También se configuraron reglas para separar las operaciones de lectura y escritura y se estableció un límite de conexiones en la aplicación.
-
-Finalmente, las pruebas de tolerancia a fallos permitirán comprobar en la práctica cómo responde el sistema cuando determinados nodos dejan de estar disponibles.
-
-El objetivo principal de estas pruebas es comprobar que la arquitectura no dependa de un único componente y que, cuando sea posible, los servicios restantes puedan continuar atendiendo las solicitudes sin que el usuario perciba una interrupción del sistema.
-
-Los resultados finales, las capturas de las pruebas y el diagrama de arquitectura se incorporarán en los apartados correspondientes de esta documentación.
+Los resultados de estas pruebas, junto con el diagrama de arquitectura y las evidencias, se incorporarán en los apartados correspondientes para documentar el funcionamiento real de la infraestructura.
