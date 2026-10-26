@@ -1,4 +1,3 @@
-![alt](url)<html>
 <body>
 <!--StartFragment--><html><head></head><body><h1>Sistema Distribuido de Alta Disponibilidad y Resiliencia</h1>
 <h2>1. Introducción</h2>
