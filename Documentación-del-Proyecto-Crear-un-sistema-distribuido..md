@@ -1087,9 +1087,13 @@ Chaos Engineering | galera1 + galera2 | Terminado | Terminado
 * **Comando:**
   ```powershell
   docker run --rm -v /var/run/docker.sock:/var/run/docker.sock gaiaadm/pumba netem --duration 1m delay --time 300 distributed-three-tier-app1-1
-  ```
+
 * **Resultado Esperado:** Inyección de 300 ms de latencia extra en el contenedor `app1`.
 * **Monitoreo en Nagios:** Incremento en tiempos de respuesta de la API.
+
+<img width="1109" height="619" alt="image" src="https://github.com/user-attachments/assets/70adebb9-1724-4b32-b000-d0205b011123" />
+
+<img width="1106" height="315" alt="image" src="https://github.com/user-attachments/assets/0132779f-def1-4e53-8fe4-b7ae258900b0" />
 
 ### Prueba 26: Saturación Extrema de CPU
 * **Propósito:** Evaluar el comportamiento del balanceador frente a un nodo con CPU saturada.
@@ -1099,6 +1103,8 @@ Chaos Engineering | galera1 + galera2 | Terminado | Terminado
   ```
 * **Resultado Esperado:** Consumo de CPU al 100% en `app1` durante 30 segundos sin caída del servicio global.
 * **Monitoreo en Nagios:** Alerta de CPU en nodo de aplicación.
+
+<img width="1110" height="619" alt="image" src="https://github.com/user-attachments/assets/8dcb4e34-409c-4839-b6c8-032457159bd0" />
 
 ### Prueba 27: Degradación Elegante por Caída de Redis
 * **Propósito:** Comprobar que la pérdida de la memoria caché no detiene la aplicación totalmente.
@@ -1110,6 +1116,9 @@ Chaos Engineering | galera1 + galera2 | Terminado | Terminado
   ```
 * **Resultado Esperado:** La aplicación responde más lento al consultar directamente a SQL, pero no arroja `HTTP 500`.
 * **Monitoreo en Nagios:** `Services` $\rightarrow$ `check_redis_cache` en `CRITICAL`.
+
+<img width="1090" height="568" alt="image" src="https://github.com/user-attachments/assets/26426091-63a4-4aef-9f38-d01c6709b495" />
+
 
 ### Prueba 28: Fallos Compuestos
 * **Propósito:** Evaluar la resiliencia ejecutando carga, caída de nodos y vaciado de caché al mismo tiempo.
