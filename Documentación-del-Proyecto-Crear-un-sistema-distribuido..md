@@ -82,7 +82,6 @@ También se revisaron archivos importantes como:
 
 ```text
 docker-compose.yml
-docker-compose.mine.yml
 ToDo.md
 ```
 
