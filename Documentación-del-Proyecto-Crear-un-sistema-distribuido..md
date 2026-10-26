@@ -1,4 +1,4 @@
-<html>
+![alt](url)<html>
 <body>
 <!--StartFragment--><html><head></head><body><h1>Sistema Distribuido de Alta Disponibilidad y Resiliencia</h1>
 <h2>1. Introducción</h2>
@@ -501,7 +501,9 @@ GaleraDB | Pool de conexiones | Controlar las conexiones
 <p>El sistema debería continuar funcionando utilizando los nodos disponibles, dependiendo del estado y del quórum del Replica Set.</p>
 <h3>Evidencia</h3>
 <blockquote>
-<p><strong>Pendiente: colocar aquí las capturas de la prueba.</strong></p>
+<p><strong>
+<img width="1570" height="435" alt="Captura de pantalla 2026-10-25 222854" src="https://github.com/user-attachments/assets/06a0cd59-2595-4824-978c-5484dcb9e62a" />
+</strong></p>
 </blockquote>
 <hr>
 <h1>19. Prueba de caída de dos nodos MongoDB</h1>
