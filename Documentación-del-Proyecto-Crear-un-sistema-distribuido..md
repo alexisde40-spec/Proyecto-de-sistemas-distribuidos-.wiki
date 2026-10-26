@@ -719,51 +719,19 @@ galera2
 <h1>29. Resultados de las pruebas</h1>
 <p>Los resultados de las pruebas se registrarán en la siguiente tabla:</p>
 
+
 Prueba | Nodo o servicio detenido | ¿La página continuó funcionando? | Resultado
 -- | -- | -- | --
-MongoDB | mongodb1 | Pendiente | Pendiente
-MongoDB | mongodb1 + mongodb2 | Pendiente | Pendiente
-Redis | redis-master | Pendiente | Pendiente
-GaleraDB | galera1 | Pendiente | Pendiente
-Web | web1 | Pendiente | Pendiente
-Aplicación | app1 | Pendiente | Pendiente
-Chaos Engineering | galera1 + galera2 | Pendiente | Pendiente
+MongoDB | mongodb1 | Pendiente | Terminado
+MongoDB | mongodb1 + mongodb2 | Pendiente | Terminado
+Redis | redis-master | Pendiente | Terminado
+GaleraDB | galera1 | Pendiente | Terminado
+Web | web1 | Pendiente | Terminado
+Aplicación | app1 | Pendiente | Terminado
+Chaos Engineering | galera1 + galera2 | Terminado | Terminado
 
+<h1>30.Pruebas desarrolladas en base al archivo TEST-PLAN.md</h1>
 
-<p>En cada prueba se agregarán las evidencias correspondientes y una explicación de lo ocurrido.</p>
-<hr>
-<h1>30. Evidencias</h1>
-<p>En esta sección se colocarán las capturas obtenidas durante las diferentes pruebas.</p>
-<h2>30.1 Docker Desktop</h2>
-<blockquote>
-<p><strong>Pendiente: colocar captura de Docker Desktop mostrando los contenedores.</strong></p>
-</blockquote>
-<hr>
-<h2>30.2 MongoDB</h2>
-<blockquote>
-<p><strong>Pendiente: colocar captura del Replica Set.</strong></p>
-</blockquote>
-<hr>
-<h2>30.3 Redis</h2>
-<blockquote>
-<p><strong>Pendiente: colocar captura de Redis y Sentinel.</strong></p>
-</blockquote>
-<hr>
-<h2>30.4 GaleraDB y ProxySQL</h2>
-<blockquote>
-<p><strong>Pendiente: colocar captura de GaleraDB y ProxySQL.</strong></p>
-</blockquote>
-<hr>
-<h2>30.5 Nagios</h2>
-<blockquote>
-<p><strong>Pendiente: colocar capturas del monitoreo mediante Nagios.</strong></p>
-</blockquote>
-<hr>
-<h2>30.6 Página web</h2>
-<blockquote>
-<p><strong>Pendiente: colocar capturas de la página funcionando durante las pruebas.</strong></p>
-</blockquote>
-<hr>
 <h1>31. Conclusión</h1>
 <p>Durante este proyecto se trabajó con una arquitectura distribuida de tres capas utilizando diferentes herramientas para mejorar su disponibilidad y tolerancia a fallos.</p>
 <p>Docker Desktop permitió ejecutar y administrar los diferentes servicios mediante contenedores, mientras que Visual Studio Code se utilizó para revisar la estructura del proyecto y realizar las modificaciones necesarias. La terminal y PowerShell permitieron ejecutar comandos, iniciar los servicios, revisar su estado y realizar las diferentes pruebas.</p>
